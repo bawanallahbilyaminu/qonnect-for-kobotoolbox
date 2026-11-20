@@ -1,0 +1,54 @@
+{
+  "uid": "aSimpleFixture00000001",
+  "name": "Service feedback (synthetic)",
+  "asset_type": "survey",
+  "owner__username": "synthetic_user",
+  "date_created": "2026-01-01T05:00:00.000000Z",
+  "date_modified": "2026-01-01T05:30:00.000000Z",
+  "version_id": "vSynthSimple0000000001",
+  "deployed_version_id": "vSynthSimple0000000001",
+  "deployment__active": true,
+  "has_deployment": true,
+  "deployment_status": "deployed",
+  "deployment__links": {
+    "url": "https://ee.mock-kobo.test/synth001",
+    "single_url": "https://ee.mock-kobo.test/single/synth001",
+    "single_once_url": "https://ee.mock-kobo.test/single/00000000000000000000000000000001",
+    "offline_url": "https://ee.mock-kobo.test/x/synth001",
+    "preview_url": "https://ee.mock-kobo.test/preview/synth001",
+    "iframe_url": "https://ee.mock-kobo.test/i/synth001",
+    "single_iframe_url": "https://ee.mock-kobo.test/single/i/synth001",
+    "single_once_iframe_url": "https://ee.mock-kobo.test/single/i/00000000000000000000000000000001"
+  },
+  "permissions": [
+    { "url": "https://kf.mock-kobo.test/api/v2/assets/aSimpleFixture00000001/permission-assignments/pSynth0010001/?format=json", "user": "https://kf.mock-kobo.test/api/v2/users/synthetic_user/?format=json", "permission": "https://kf.mock-kobo.test/api/v2/permissions/view_asset/?format=json", "label": "View form" },
+    { "url": "https://kf.mock-kobo.test/api/v2/assets/aSimpleFixture00000001/permission-assignments/pSynth0010002/?format=json", "user": "https://kf.mock-kobo.test/api/v2/users/synthetic_user/?format=json", "permission": "https://kf.mock-kobo.test/api/v2/permissions/change_asset/?format=json", "label": "Edit form" },
+    { "url": "https://kf.mock-kobo.test/api/v2/assets/aSimpleFixture00000001/permission-assignments/pSynth0010003/?format=json", "user": "https://kf.mock-kobo.test/api/v2/users/synthetic_user/?format=json", "permission": "https://kf.mock-kobo.test/api/v2/permissions/add_submissions/?format=json", "label": "Add submissions" },
+    { "url": "https://kf.mock-kobo.test/api/v2/assets/aSimpleFixture00000001/permission-assignments/pSynth0010004/?format=json", "user": "https://kf.mock-kobo.test/api/v2/users/synthetic_user/?format=json", "permission": "https://kf.mock-kobo.test/api/v2/permissions/view_submissions/?format=json", "label": "View submissions" }
+  ],
+  "content": {
+    "schema": "1",
+    "survey": [
+      { "$kuid": "s01", "$autoname": "start", "name": "start", "type": "start" },
+      { "$kuid": "s02", "$autoname": "end", "name": "end", "type": "end" },
+      { "$kuid": "s03", "$autoname": "respondent_name", "name": "respondent_name", "type": "text", "label": ["Your name"], "required": false },
+      { "$kuid": "s04", "$autoname": "district", "name": "district", "type": "select_one", "select_from_list_name": "districts", "label": ["District"], "required": true },
+      { "$kuid": "s05", "$autoname": "age", "name": "age", "type": "integer", "label": ["Age"], "required": true },
+      { "$kuid": "s06", "$autoname": "satisfied", "name": "satisfied", "type": "select_one", "select_from_list_name": "yes_no", "label": ["Were you satisfied with the service?"], "required": true },
+      { "$kuid": "s07", "$autoname": "comments", "name": "comments", "type": "text", "label": ["Comments"], "required": false },
+      { "$kuid": "s08", "$autoname": "visit_date", "name": "visit_date", "type": "date", "label": ["Date of visit"], "required": true }
+    ],
+    "choices": [
+      { "$kuid": "c01", "list_name": "districts", "name": "north", "label": ["North"] },
+      { "$kuid": "c02", "list_name": "districts", "name": "south", "label": ["South"] },
+      { "$kuid": "c03", "list_name": "districts", "name": "east", "label": ["East"] },
+      { "$kuid": "c04", "list_name": "districts", "name": "west", "label": ["West"] },
+      { "$kuid": "c05", "list_name": "districts", "name": "central", "label": ["Central"] },
+      { "$kuid": "c06", "list_name": "yes_no", "name": "yes", "label": ["Yes"] },
+      { "$kuid": "c07", "list_name": "yes_no", "name": "no", "label": ["No"] }
+    ],
+    "settings": { "version": "2026010105", "id_string": "service_feedback_synthetic" },
+    "translated": ["label"],
+    "translations": [null]
+  }
+}

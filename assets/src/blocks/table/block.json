@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "qonnect/table",
+	"version": "0.1.0",
+	"title": "Data Table",
+	"category": "widgets",
+	"icon": "editor-table",
+	"description": "Show the shared fields of a published form's submissions as a table, with paging, sorting and search.",
+	"keywords": [ "kobotoolbox", "survey", "submissions", "records" ],
+	"textdomain": "qonnect-for-kobotoolbox",
+	"attributes": {
+		"formId": { "type": "number", "default": 0 },
+		"fields": { "type": "array", "default": [], "items": { "type": "string" } },
+		"perPage": { "type": "number", "default": 10 },
+		"searchable": { "type": "boolean", "default": false },
+		"sortable": { "type": "boolean", "default": true },
+		"caption": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true }
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style-index.css"
+}

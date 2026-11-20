@@ -1,0 +1,22 @@
+// Notices shown in the editor preview, or on the page to people who can
+// edit it, when a block has nothing to show visitors.
+.qonnect-block-notice {
+	padding: 0.75em 1em;
+	border-left: 4px solid #dba617;
+	background: #fcf9e8;
+	color: #1e1e1e;
+}
+
+.qonnect-block-notice__who {
+	display: block;
+	margin-top: 0.25em;
+	font-size: 0.875em;
+}
+
+// Exact groups (minimum group size off): inside a block that does
+// show, so it must stand out from the content around it.
+.qonnect-block-notice--warning {
+	margin: 0.75em 0 0;
+	border-left-color: #d63638;
+	background: #fcf0f1;
+}

@@ -1,0 +1,29 @@
+{
+  "uid": "aDraftFixture000000004",
+  "name": "Draft form, not deployed (synthetic)",
+  "asset_type": "survey",
+  "owner__username": "synthetic_user",
+  "date_created": "2026-04-01T07:00:00.000000Z",
+  "date_modified": "2026-04-01T07:00:00.000000Z",
+  "version_id": "vSynthDraft00000000004",
+  "deployed_version_id": null,
+  "deployment__active": false,
+  "has_deployment": false,
+  "deployment__links": {},
+  "permissions": [
+    { "url": "https://kf.mock-kobo.test/api/v2/assets/aDraftFixture000000004/permission-assignments/pSynth0040001/?format=json", "user": "https://kf.mock-kobo.test/api/v2/users/synthetic_user/?format=json", "permission": "https://kf.mock-kobo.test/api/v2/permissions/view_asset/?format=json", "label": "View form" },
+    { "url": "https://kf.mock-kobo.test/api/v2/assets/aDraftFixture000000004/permission-assignments/pSynth0040002/?format=json", "user": "https://kf.mock-kobo.test/api/v2/users/synthetic_user/?format=json", "permission": "https://kf.mock-kobo.test/api/v2/permissions/change_asset/?format=json", "label": "Edit form" },
+    { "url": "https://kf.mock-kobo.test/api/v2/assets/aDraftFixture000000004/permission-assignments/pSynth0040003/?format=json", "user": "https://kf.mock-kobo.test/api/v2/users/synthetic_user/?format=json", "permission": "https://kf.mock-kobo.test/api/v2/permissions/add_submissions/?format=json", "label": "Add submissions" },
+    { "url": "https://kf.mock-kobo.test/api/v2/assets/aDraftFixture000000004/permission-assignments/pSynth0040004/?format=json", "user": "https://kf.mock-kobo.test/api/v2/users/synthetic_user/?format=json", "permission": "https://kf.mock-kobo.test/api/v2/permissions/view_submissions/?format=json", "label": "View submissions" }
+  ],
+  "content": {
+    "schema": "1",
+    "survey": [
+      { "$kuid": "d01", "$autoname": "question_1", "name": "question_1", "type": "text", "label": ["Question 1"] }
+    ],
+    "choices": [],
+    "settings": {},
+    "translated": ["label"],
+    "translations": [null]
+  }
+}

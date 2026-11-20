@@ -1,0 +1,67 @@
+[
+  {
+    "_id": 300001,
+    "_uuid": "6f0c2a1e-0000-4000-8000-000000300001",
+    "_submission_time": "2026-03-02T07:00:00",
+    "_validation_status": [],
+    "_status": "submitted_via_web",
+    "_geolocation": [10.1, 20.1],
+    "_attachments": [
+      {
+        "download_url": "https://kf.mock-kobo.test/api/v2/assets/aGeoFixture00000000003/data/300001/attachments/9000001/",
+        "mimetype": "image/jpeg",
+        "filename": "synthetic_user/attachments/synthetic/point-1.jpg",
+        "uid": "attSynth0000000000001",
+        "question_xpath": "photo"
+      }
+    ],
+    "_submitted_by": null,
+    "_xform_id_string": "aGeoFixture00000000003",
+    "__version__": "vSynthGeo0000000000003",
+    "meta/instanceID": "uuid:6f0c2a1e-0000-4000-8000-000000300001",
+    "meta/rootUuid": "uuid:6f0c2a1e-0000-4000-8000-000000300001",
+    "site_name": "Synthetic Site 1",
+    "location": "10.1 20.1 0 5",
+    "photo": "point-1.jpg",
+    "status": "working",
+    "caretaker_phone": "+000 000 0001",
+    "visit_time": "2026-03-02T06:55:00.000+00:00",
+    "route": "10.1 20.1 0 0;10.11 20.11 0 0"
+  },
+  {
+    "_id": 300002,
+    "_uuid": "6f0c2a1e-0000-4000-8000-000000300002",
+    "_submission_time": "2026-03-02T09:00:00",
+    "_validation_status": [],
+    "_status": "submitted_via_web",
+    "_geolocation": [10.2, 20.2],
+    "_attachments": [],
+    "_submitted_by": null,
+    "_xform_id_string": "aGeoFixture00000000003",
+    "__version__": "vSynthGeo0000000000003",
+    "meta/instanceID": "uuid:6f0c2a1e-0000-4000-8000-000000300002",
+    "meta/rootUuid": "uuid:6f0c2a1e-0000-4000-8000-000000300002",
+    "site_name": "Synthetic Site 2",
+    "location": "10.2 20.2 0 5",
+    "status": "broken",
+    "caretaker_phone": "+000 000 0002",
+    "visit_time": "2026-03-02T08:50:00.000+00:00"
+  },
+  {
+    "_id": 300003,
+    "_uuid": "6f0c2a1e-0000-4000-8000-000000300003",
+    "_submission_time": "2026-03-03T10:00:00",
+    "_validation_status": [],
+    "_status": "submitted_via_web",
+    "_geolocation": [null, null],
+    "_attachments": [],
+    "_submitted_by": null,
+    "_xform_id_string": "aGeoFixture00000000003",
+    "__version__": "vSynthGeo0000000000003",
+    "meta/instanceID": "uuid:6f0c2a1e-0000-4000-8000-000000300003",
+    "meta/rootUuid": "uuid:6f0c2a1e-0000-4000-8000-000000300003",
+    "site_name": "Synthetic Site 3",
+    "status": "dry",
+    "visit_time": "2026-03-03T09:50:00.000+00:00"
+  }
+]

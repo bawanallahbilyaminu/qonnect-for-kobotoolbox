@@ -1,0 +1,16 @@
+{
+  "count": 1200,
+  "first_id": 100001,
+  "first_submission_time": "2026-01-01T06:00:00",
+  "step_seconds": 3600,
+  "xform_id_string": "aSimpleFixture00000001",
+  "version": "vSynthSimple0000000001",
+  "fields": {
+    "respondent_name": { "cycle": ["Synthetic Person A", "Synthetic Person B", "Synthetic Person C", "Synthetic Person D"] },
+    "district": { "cycle": ["north", "south", "east", "west", "central", "north", "south"] },
+    "age": { "range": [18, 80] },
+    "satisfied": { "cycle": ["yes", "yes", "no"] },
+    "comments": { "cycle": ["Synthetic comment one", "", "Synthetic comment two"] },
+    "visit_date": { "date_from_submission": true }
+  }
+}

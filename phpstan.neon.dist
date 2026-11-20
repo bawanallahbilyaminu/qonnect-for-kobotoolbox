@@ -1,0 +1,14 @@
+parameters:
+	level: 6
+	phpVersion: 80000
+	paths:
+		- qonnect-for-kobotoolbox.php
+		- uninstall.php
+		- src
+		- tests/php
+		- tools/mock-kobo-server
+	excludePaths:
+		analyseAndScan:
+			# Runtime doubles of WordPress classes; PHPStan uses the real stubs.
+			- tests/php/Support/wp-class-doubles.php
+	treatPhpDocTypesAsCertain: false

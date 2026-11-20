@@ -1,0 +1,120 @@
+// Data Table block: a plain table that becomes a stack of labelled rows on
+// narrow screens (each cell shows its column label from data-label).
+@use "../shared/notice";
+
+.wp-block-qonnect-table {
+
+	.qonnect-table__scroll {
+		overflow-x: auto;
+	}
+
+	.qonnect-table__table {
+		width: 100%;
+		border-collapse: collapse;
+	}
+
+	caption {
+		padding: 0.5em 0;
+		font-weight: 600;
+		text-align: left;
+	}
+
+	th,
+	td {
+		padding: 0.5em 0.75em;
+		border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+		text-align: left;
+		vertical-align: top;
+	}
+
+	.qonnect-table__sort {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-weight: 600;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+
+	th[aria-sort="ascending"] .qonnect-table__sort::after {
+		content: " \2191";
+	}
+
+	th[aria-sort="descending"] .qonnect-table__sort::after {
+		content: " \2193";
+	}
+
+	.qonnect-table__search,
+	.qonnect-table__pages,
+	.qonnect-table__sortbar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5em;
+		align-items: center;
+		margin: 0.75em 0;
+	}
+
+	.qonnect-table__search[hidden],
+	.qonnect-table__pages[hidden] {
+		display: none;
+	}
+
+	// Wide screens sort from the column headers.
+	.qonnect-table__sortbar {
+		display: none;
+	}
+
+	.qonnect-table__status {
+		min-height: 1.5em;
+		margin: 0;
+		font-size: 0.875em;
+	}
+
+	&[aria-busy="true"] tbody {
+		opacity: 0.6;
+	}
+
+	@media (max-width: 600px) {
+
+		.qonnect-table__sortbar {
+			display: flex;
+		}
+
+		.qonnect-table__sortbar[hidden] {
+			display: none;
+		}
+
+		thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+
+		table,
+		tbody,
+		tr,
+		td {
+			display: block;
+			width: 100%;
+		}
+
+		tr {
+			padding: 0.5em 0;
+			border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+		}
+
+		td {
+			border: 0;
+		}
+
+		td::before {
+			content: attr(data-label);
+			display: block;
+			font-weight: 600;
+		}
+	}
+}

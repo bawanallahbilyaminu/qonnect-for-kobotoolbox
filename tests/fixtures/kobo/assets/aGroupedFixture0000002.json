@@ -1,0 +1,58 @@
+{
+  "uid": "aGroupedFixture0000002",
+  "name": "Household survey (synthetic)",
+  "asset_type": "survey",
+  "owner__username": "synthetic_user",
+  "date_created": "2026-02-01T08:00:00.000000Z",
+  "date_modified": "2026-02-01T09:00:00.000000Z",
+  "version_id": "vSynthGrouped000000002",
+  "deployed_version_id": "vSynthGrouped000000002",
+  "deployment__active": true,
+  "has_deployment": true,
+  "deployment_status": "deployed",
+  "deployment__links": {
+    "url": "https://ee.mock-kobo.test/synth002",
+    "single_url": "https://ee.mock-kobo.test/single/synth002",
+    "single_once_url": "https://ee.mock-kobo.test/single/00000000000000000000000000000002",
+    "offline_url": "https://ee.mock-kobo.test/x/synth002",
+    "preview_url": "https://ee.mock-kobo.test/preview/synth002",
+    "iframe_url": "https://ee.mock-kobo.test/i/synth002",
+    "single_iframe_url": "https://ee.mock-kobo.test/single/i/synth002",
+    "single_once_iframe_url": "https://ee.mock-kobo.test/single/i/00000000000000000000000000000002"
+  },
+  "permissions": [
+    { "url": "https://kf.mock-kobo.test/api/v2/assets/aGroupedFixture0000002/permission-assignments/pSynth0020001/?format=json", "user": "https://kf.mock-kobo.test/api/v2/users/synthetic_user/?format=json", "permission": "https://kf.mock-kobo.test/api/v2/permissions/view_asset/?format=json", "label": "View form" },
+    { "url": "https://kf.mock-kobo.test/api/v2/assets/aGroupedFixture0000002/permission-assignments/pSynth0020002/?format=json", "user": "https://kf.mock-kobo.test/api/v2/users/synthetic_user/?format=json", "permission": "https://kf.mock-kobo.test/api/v2/permissions/change_asset/?format=json", "label": "Edit form" },
+    { "url": "https://kf.mock-kobo.test/api/v2/assets/aGroupedFixture0000002/permission-assignments/pSynth0020003/?format=json", "user": "https://kf.mock-kobo.test/api/v2/users/synthetic_user/?format=json", "permission": "https://kf.mock-kobo.test/api/v2/permissions/add_submissions/?format=json", "label": "Add submissions" },
+    { "url": "https://kf.mock-kobo.test/api/v2/assets/aGroupedFixture0000002/permission-assignments/pSynth0020004/?format=json", "user": "https://kf.mock-kobo.test/api/v2/users/synthetic_user/?format=json", "permission": "https://kf.mock-kobo.test/api/v2/permissions/view_submissions/?format=json", "label": "View submissions" },
+    { "url": "https://kf.mock-kobo.test/api/v2/assets/aGroupedFixture0000002/permission-assignments/pSynth0020005/?format=json", "user": "https://kf.mock-kobo.test/api/v2/users/AnonymousUser/?format=json", "permission": "https://kf.mock-kobo.test/api/v2/permissions/add_submissions/?format=json", "label": "Add submissions" }
+  ],
+  "content": {
+    "schema": "1",
+    "survey": [
+      { "$kuid": "g01", "$autoname": "start", "name": "start", "type": "start" },
+      { "$kuid": "g02", "$autoname": "household", "name": "household", "type": "begin_group", "label": ["Household", "Gida"] },
+      { "$kuid": "g03", "$autoname": "head_name", "name": "head_name", "type": "text", "label": ["Name of household head", "Sunan maigida"], "hint": ["First name only", "Suna na farko kawai"] },
+      { "$kuid": "g04", "$autoname": "size", "name": "size", "type": "integer", "label": ["Household size", "Yawan iyali"] },
+      { "$kuid": "g05", "$autoname": "members", "name": "members", "type": "begin_repeat", "label": ["Members", "'Yan gida"] },
+      { "$kuid": "g06", "$autoname": "member_age", "name": "member_age", "type": "integer", "label": ["Age", "Shekaru"] },
+      { "$kuid": "g07", "$autoname": "member_sex", "name": "member_sex", "type": "select_one", "select_from_list_name": "sex", "label": ["Sex", "Jinsi"] },
+      { "$kuid": "g08", "type": "end_repeat" },
+      { "$kuid": "g09", "type": "end_group" },
+      { "$kuid": "g10", "$autoname": "services", "name": "services", "type": "select_multiple", "select_from_list_name": "services", "label": ["Services used", null] },
+      { "$kuid": "g11", "$autoname": "monthly_income", "name": "monthly_income", "type": "decimal", "label": ["Monthly income", "Kudin shiga a wata"] },
+      { "$kuid": "g12", "$autoname": "total_people", "name": "total_people", "type": "calculate", "calculation": "${size}" },
+      { "$kuid": "g13", "$autoname": "thanks", "name": "thanks", "type": "note", "label": ["Thank you.", "Na gode."] }
+    ],
+    "choices": [
+      { "$kuid": "gc1", "list_name": "sex", "name": "female", "label": ["Female", "Mace"] },
+      { "$kuid": "gc2", "list_name": "sex", "name": "male", "label": ["Male", "Namiji"] },
+      { "$kuid": "gc3", "list_name": "services", "name": "water", "label": ["Water point", "Rijiya"] },
+      { "$kuid": "gc4", "list_name": "services", "name": "health", "label": ["Health centre", "Asibiti"] },
+      { "$kuid": "gc5", "list_name": "services", "name": "school", "label": ["School", null] }
+    ],
+    "settings": { "version": "2026020108", "id_string": "household_survey_synthetic", "default_language": "English (en)" },
+    "translated": ["hint", "label"],
+    "translations": ["English (en)", "Hausa (ha)"]
+  }
+}

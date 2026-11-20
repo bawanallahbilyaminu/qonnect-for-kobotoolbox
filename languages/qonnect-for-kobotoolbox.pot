@@ -1,0 +1,2493 @@
+# Copyright (C) 2026 Halal NumeriQ
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Qonnect for KoboToolbox 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/qonnect-for-kobotoolbox\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-17T11:28:30+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: qonnect-for-kobotoolbox\n"
+
+#. Plugin Name of the plugin
+#: qonnect-for-kobotoolbox.php
+msgid "Qonnect for KoboToolbox"
+msgstr ""
+
+#. Description of the plugin
+#: qonnect-for-kobotoolbox.php
+msgid "Show your KoboToolbox results on your WordPress site, safely: embed forms and display counts, tables and maps from only the fields you choose. Not affiliated with or endorsed by Kobo, Inc."
+msgstr ""
+
+#. Author of the plugin
+#: qonnect-for-kobotoolbox.php
+msgid "Halal NumeriQ"
+msgstr ""
+
+#: qonnect-for-kobotoolbox.php:33
+msgid "Two copies of Qonnect for KoboToolbox are active, so one of them is paused. Deactivate the one you no longer need; your settings and data are kept."
+msgstr ""
+
+#: qonnect-for-kobotoolbox.php:52
+msgid "Qonnect for KoboToolbox is missing files. Please reinstall the plugin."
+msgstr ""
+
+#: src/Admin/Menu.php:65
+#: src/Admin/Menu.php:66
+msgid "Qonnect"
+msgstr ""
+
+#: src/Admin/Menu.php:77
+#: src/Admin/Menu.php:78
+msgid "Connections"
+msgstr ""
+
+#: src/Admin/Menu.php:86
+#: src/Admin/Menu.php:87
+#: assets/src/admin/status/StatusPage.js:288
+msgid "Forms"
+msgstr ""
+
+#: src/Admin/Menu.php:96
+#: src/Admin/Menu.php:97
+#: assets/src/admin/privacy/PrivacyPage.js:249
+msgid "Privacy"
+msgstr ""
+
+#: src/Admin/Menu.php:106
+#: src/Admin/Menu.php:107
+#: assets/src/admin/connections/ConnectionsPage.js:298
+#: assets/src/admin/connections/ConnectionsPage.js:340
+#: assets/src/admin/status/StatusPage.js:259
+msgid "Status"
+msgstr ""
+
+#: src/Admin/Menu.php:201
+msgid "Some files of Qonnect for KoboToolbox are missing. Reinstall the plugin."
+msgstr ""
+
+#: src/Admin/Menu.php:203
+#: src/Blocks/Renderers/TableRenderer.php:163
+msgid "Loading…"
+msgstr ""
+
+#: src/Admin/Menu.php:206
+msgid "Qonnect needs JavaScript to manage connections and forms."
+msgstr ""
+
+#: src/Admin/PrivacyPolicy.php:39
+msgid "Survey data from KoboToolbox"
+msgstr ""
+
+#: src/Admin/PrivacyPolicy.php:40
+msgid "This site copies answers to some KoboToolbox survey questions into its own database, so it can show them on its pages. Only the questions the site administrator chose to share are copied; all other answers stay in KoboToolbox. For each copied submission the site also keeps its KoboToolbox ID, submission time and validation status. When the administrator publishes a form, its shared answers can be read by anyone visiting pages that show them, or through the site's data API. Deleting the copy on this site does not delete anything in KoboToolbox."
+msgstr ""
+
+#: src/Admin/PrivacyPolicy.php:41
+msgid "Forms embedded from KoboToolbox"
+msgstr ""
+
+#: src/Admin/PrivacyPolicy.php:42
+msgid "When a page shows a survey form, your browser loads that form directly from the KoboToolbox form server (Enketo). What you enter there is sent to KoboToolbox, not to this site, and KoboToolbox receives your IP address and browser details. Its own privacy policy applies."
+msgstr ""
+
+#: src/Admin/PrivacyPolicy.php:43
+msgid "Maps"
+msgstr ""
+
+#: src/Admin/PrivacyPolicy.php:44
+msgid "When a page shows a map, your browser downloads the map images (tiles) from the map tile provider, OpenStreetMap unless this site chose another. The provider receives your IP address and browser details and the area of the map you look at. OpenStreetMap's privacy policy is at https://osmfoundation.org/wiki/Privacy_Policy."
+msgstr ""
+
+#: src/Admin/PrivacyPolicy.php:45
+msgid "Limiting requests"
+msgstr ""
+
+#: src/Admin/PrivacyPolicy.php:46
+msgid "To protect the site, the number of requests for survey data from one visitor is counted for one minute. Only a salted one-way hash of the IP address is kept for that minute; the address itself is not stored."
+msgstr ""
+
+#: src/Blocks/Format/DisplayFormat.php:67
+#: assets/src/blocks/shared/FieldChecklist.js:79
+msgid "Submitted"
+msgstr ""
+
+#: src/Blocks/MapTiles.php:94
+msgid "OpenStreetMap contributors"
+msgstr ""
+
+#: src/Blocks/Renderers/CountRenderer.php:96
+msgid "Choose a published form to count its submissions."
+msgstr ""
+
+#: src/Blocks/Renderers/CountRenderer.php:99
+#: src/Blocks/Renderers/FormRenderer.php:72
+#: src/Blocks/Renderers/MapRenderer.php:98
+#: src/Blocks/Renderers/TableRenderer.php:96
+msgid "This form is not published, so visitors see nothing here. Publish it under Qonnect, Forms."
+msgstr ""
+
+#: src/Blocks/Renderers/CountRenderer.php:104
+msgid "A filter is not valid or uses a field that is not shared, so visitors see nothing here. Change the filters."
+msgstr ""
+
+#. translators: %s: minimum group size, such as 5.
+#: src/Blocks/Renderers/CountRenderer.php:191
+#, php-format
+msgid "Fewer than %s"
+msgstr ""
+
+#: src/Blocks/Renderers/CountRenderer.php:203
+msgid "This form shares only summary counts, so a count can use one filter at most. Visitors see nothing here. Remove a filter."
+msgstr ""
+
+#: src/Blocks/Renderers/CountRenderer.php:205
+msgid "This count is hidden so that smaller groups beside it cannot be worked out (the form shares only summary counts, with a minimum group size). Visitors see nothing here."
+msgstr ""
+
+#: src/Blocks/Renderers/FormRenderer.php:69
+msgid "This form is no longer registered on this site. Choose another form."
+msgstr ""
+
+#: src/Blocks/Renderers/FormRenderer.php:80
+#: assets/src/blocks/form/edit.js:133
+msgid "This form is not available right now."
+msgstr ""
+
+#: src/Blocks/Renderers/FormRenderer.php:98
+#: assets/src/blocks/form/edit.js:118
+msgid "Loading the form…"
+msgstr ""
+
+#. translators: %s: form name.
+#: src/Blocks/Renderers/FormRenderer.php:101
+#, php-format
+msgid "Form: %s"
+msgstr ""
+
+#: src/Blocks/Renderers/FormRenderer.php:104
+msgid "Open the form in a new tab"
+msgstr ""
+
+#: src/Blocks/Renderers/FormRenderer.php:105
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: src/Blocks/Renderers/MapRenderer.php:95
+#: assets/src/blocks/map/edit.js:172
+msgid "Choose a published form with a shared location field."
+msgstr ""
+
+#: src/Blocks/Renderers/MapRenderer.php:102
+msgid "This form shares only summary counts (aggregate only), so maps show visitors nothing. Use a Count block instead."
+msgstr ""
+
+#: src/Blocks/Renderers/MapRenderer.php:107
+msgid "This form shares no location field, so there is nothing to map. Share a location question to show the map."
+msgstr ""
+
+#: src/Blocks/Renderers/MapRenderer.php:111
+msgid "The chosen location field is not the form’s shared location field, so visitors see nothing here."
+msgstr ""
+
+#: src/Blocks/Renderers/MapRenderer.php:115
+msgid "The shared location field changed. The map appears after the next sync."
+msgstr ""
+
+#: src/Blocks/Renderers/MapRenderer.php:139
+msgid "The map could not be loaded. Try again later."
+msgstr ""
+
+#: src/Blocks/Renderers/MapRenderer.php:140
+msgid "The map appears after the next sync."
+msgstr ""
+
+#: src/Blocks/Renderers/MapRenderer.php:141
+#: src/Blocks/Renderers/TableRenderer.php:167
+#: src/Rest/DataController.php:346
+msgid "Too many requests. Try again in a minute."
+msgstr ""
+
+#. translators: 1: points shown, 2: all points.
+#: src/Blocks/Renderers/MapRenderer.php:143
+#, php-format
+msgid "The map shows the first %1$s of %2$s locations."
+msgstr ""
+
+#: src/Blocks/Renderers/MapRenderer.php:148
+msgid "No submissions with a location yet."
+msgstr ""
+
+#. translators: 1: number of locations, 2: form name.
+#: src/Blocks/Renderers/MapRenderer.php:153
+#, php-format
+msgid "This map shows %1$s location from %2$s."
+msgid_plural "This map shows %1$s locations from %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of fields.
+#: src/Blocks/Renderers/MapRenderer.php:160
+#, php-format
+msgid "%d chosen popup field is not shared and is not shown."
+msgid_plural "%d chosen popup fields are not shared and are not shown."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Blocks/Renderers/MapRenderer.php:163
+#: src/Blocks/Renderers/Notice.php:29
+#: src/Blocks/Renderers/Notice.php:41
+#: src/Blocks/Renderers/TableRenderer.php:180
+msgid "Only people who can edit this page see this notice."
+msgstr ""
+
+#. translators: %s: form name.
+#: src/Blocks/Renderers/MapRenderer.php:172
+#, php-format
+msgid "Map of %s"
+msgstr ""
+
+#: src/Blocks/Renderers/MapRenderer.php:175
+msgid "View these submissions as a table"
+msgstr ""
+
+#: src/Blocks/Renderers/Notice.php:49
+msgid "Exact groups are shown; small groups may identify people. The minimum group size is off for this form (Qonnect, Forms, Choose fields, Display settings)."
+msgstr ""
+
+#: src/Blocks/Renderers/TableRenderer.php:93
+msgid "Choose a published form to show its submissions."
+msgstr ""
+
+#: src/Blocks/Renderers/TableRenderer.php:100
+msgid "This form shares only summary counts (aggregate only), so tables show visitors nothing. Use a Count block instead."
+msgstr ""
+
+#: src/Blocks/Renderers/TableRenderer.php:105
+msgid "Choose at least one shared field to show. Fields that are not shared are never shown."
+msgstr ""
+
+#. translators: 1: page number, 2: number of pages.
+#: src/Blocks/Renderers/TableRenderer.php:162
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#: src/Blocks/Renderers/TableRenderer.php:164
+msgid "No submissions match."
+msgstr ""
+
+#: src/Blocks/Renderers/TableRenderer.php:165
+msgid "The submissions could not be loaded. Try again later."
+msgstr ""
+
+#: src/Blocks/Renderers/TableRenderer.php:166
+#: assets/src/admin/errors.js:249
+msgid "Search is unavailable until the next sync finishes."
+msgstr ""
+
+#. translators: %s: column label.
+#: src/Blocks/Renderers/TableRenderer.php:169
+#, php-format
+msgid "Sorted by %s"
+msgstr ""
+
+#. translators: %d: number of fields.
+#: src/Blocks/Renderers/TableRenderer.php:177
+#, php-format
+msgid "%d chosen field is not shared and is not shown."
+msgid_plural "%d chosen fields are not shared and are not shown."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Blocks/Renderers/TableRenderer.php:187
+msgid "Search submissions"
+msgstr ""
+
+#: src/Blocks/Renderers/TableRenderer.php:189
+msgid "Search"
+msgstr ""
+
+#: src/Blocks/Renderers/TableRenderer.php:213
+msgid "Sort by"
+msgstr ""
+
+#: src/Blocks/Renderers/TableRenderer.php:215
+msgid "Order"
+msgstr ""
+
+#: src/Blocks/Renderers/TableRenderer.php:216
+msgid "Descending"
+msgstr ""
+
+#: src/Blocks/Renderers/TableRenderer.php:217
+msgid "Ascending"
+msgstr ""
+
+#: src/Blocks/Renderers/TableRenderer.php:231
+msgid "No submissions yet."
+msgstr ""
+
+#. translators: %s: table caption.
+#: src/Blocks/Renderers/TableRenderer.php:233
+#, php-format
+msgid "Pages of %s"
+msgstr ""
+
+#: src/Blocks/Renderers/TableRenderer.php:234
+msgid "Previous"
+msgstr ""
+
+#: src/Blocks/Renderers/TableRenderer.php:237
+msgid "Next"
+msgstr ""
+
+#. translators: 1: lowest minimum group size; 2: highest.
+#: src/Privacy/StrictRules.php:151
+#, php-format
+msgid "Groups smaller than %1$d can identify people. Choose a minimum group size from %1$d to %2$d."
+msgstr ""
+
+#: src/Privacy/StrictRules.php:177
+msgid "This form’s minimum group size is off, so with aggregate only its filtered counts show exact small groups, which can identify people. Confirm that you want this."
+msgstr ""
+
+#: src/Rest/ConnectionsController.php:354
+#: src/Rest/RestController.php:172
+msgid "The saved token can no longer be read. Enter the token again."
+msgstr ""
+
+#: src/Rest/ConnectionsController.php:373
+#: src/Rest/FormsController.php:293
+msgid "The saved server address is not valid."
+msgstr ""
+
+#: src/Rest/ConnectionsController.php:410
+msgid "The server address is not valid."
+msgstr ""
+
+#: src/Rest/ConnectionsController.php:423
+#: assets/src/admin/errors.js:41
+msgid "Enter a name for this connection."
+msgstr ""
+
+#. translators: %d: maximum number of characters.
+#: src/Rest/ConnectionsController.php:427
+#, php-format
+msgid "The name can be at most %d characters."
+msgstr ""
+
+#: src/Rest/ConnectionsController.php:442
+#: assets/src/admin/errors.js:48
+msgid "Paste your Kobo API token."
+msgstr ""
+
+#: src/Rest/ConnectionsController.php:445
+#: assets/src/admin/errors.js:50
+msgid "That does not look like a Kobo API token. Copy it again from your Kobo account settings."
+msgstr ""
+
+#: src/Rest/ConnectionsController.php:480
+msgid "Display name for the connection."
+msgstr ""
+
+#: src/Rest/ConnectionsController.php:481
+msgid "Kobo server address, e.g. https://kf.kobotoolbox.org."
+msgstr ""
+
+#: src/Rest/ConnectionsController.php:482
+msgid "Kobo API token. Stored encrypted and never returned."
+msgstr ""
+
+#: src/Rest/DataController.php:248
+msgid "This form shares only summary counts: a count can use one filter and no date range."
+msgstr ""
+
+#: src/Rest/DataController.php:287
+msgid "This form shares no location field, so it has no map data."
+msgstr ""
+
+#: src/Rest/DataController.php:291
+msgid "The map will be available after the next sync applies the latest field changes."
+msgstr ""
+
+#: src/Rest/DataController.php:353
+#: src/Rest/FormConfigController.php:631
+#: src/Rest/SyncController.php:375
+#: assets/src/admin/errors.js:159
+msgid "That form is not registered on this site."
+msgstr ""
+
+#: src/Rest/DataController.php:357
+msgid "This form shares only summary counts, not its submissions."
+msgstr ""
+
+#: src/Rest/DataController.php:392
+msgid "Too many fields requested."
+msgstr ""
+
+#: src/Rest/DataController.php:397
+#: assets/src/admin/errors.js:224
+msgid "Some requested fields are not shared on this site."
+msgstr ""
+
+#: src/Rest/DataController.php:421
+msgid "Results can be sorted only by a shared field outside repeat groups."
+msgstr ""
+
+#: src/Rest/DataController.php:429
+msgid "The order must be \"asc\" or \"desc\"."
+msgstr ""
+
+#: src/Rest/DataController.php:438
+msgid "Search is unavailable until the next sync applies the latest field changes."
+msgstr ""
+
+#: src/Rest/DataController.php:450
+msgid "Filters must be an object of field to value."
+msgstr ""
+
+#: src/Rest/DataController.php:455
+msgid "Filters work only on shared choice, number and date fields."
+msgstr ""
+
+#: src/Rest/DataController.php:472
+msgid "Dates must look like 2026-01-31."
+msgstr ""
+
+#: src/Rest/DataController.php:549
+#: src/Rest/DataController.php:553
+msgid "The map area must be south,west,north,east."
+msgstr ""
+
+#: src/Rest/DismissedController.php:67
+msgid "The box to dismiss."
+msgstr ""
+
+#: src/Rest/DismissedController.php:90
+msgid "That box cannot be dismissed."
+msgstr ""
+
+#: src/Rest/FormConfigController.php:152
+msgid "Policy by field path: allowed or blocked."
+msgstr ""
+
+#: src/Rest/FormConfigController.php:153
+msgid "Paths of sensitive fields the administrator confirmed sharing."
+msgstr ""
+
+#: src/Rest/FormConfigController.php:178
+msgid "Whether visitors may see the shared fields."
+msgstr ""
+
+#: src/Rest/FormConfigController.php:312
+msgid "Send \"published\" as true or false."
+msgstr ""
+
+#: src/Rest/FormConfigController.php:383
+#: src/Rest/FormConfigController.php:623
+msgid "Send the policies as an object of field path to \"allowed\" or \"blocked\"."
+msgstr ""
+
+#. translators: %s: setting name.
+#: src/Rest/FormConfigController.php:453
+#, php-format
+msgid "The setting \"%s\" has an invalid value."
+msgstr ""
+
+#: src/Rest/FormConfigController.php:617
+msgid "Some fields are not in this form. Re-import the form and try again."
+msgstr ""
+
+#: src/Rest/FormConfigController.php:619
+#: assets/src/admin/errors.js:179
+msgid "Some fields may contain personal data. Confirm that you want to share them."
+msgstr ""
+
+#: src/Rest/FormConfigController.php:621
+msgid "Each field must be \"allowed\" or \"blocked\"."
+msgstr ""
+
+#: src/Rest/FormsController.php:127
+msgid "Page number, from 1."
+msgstr ""
+
+#: src/Rest/FormsController.php:128
+msgid "Forms per page, 1 to 100."
+msgstr ""
+
+#: src/Rest/FormsController.php:142
+msgid "Connection the form belongs to."
+msgstr ""
+
+#: src/Rest/FormsController.php:143
+msgid "Kobo asset uid of the form."
+msgstr ""
+
+#: src/Rest/FormsController.php:207
+#: assets/src/admin/errors.js:142
+msgid "Choose a form from the list."
+msgstr ""
+
+#: src/Rest/FormsController.php:222
+msgid "This form isn't deployed in Kobo yet. Deploy it in Kobo, then import it again."
+msgstr ""
+
+#: src/Rest/FormsController.php:223
+#: assets/src/admin/errors.js:149
+msgid "This Kobo item is a library item, not a form."
+msgstr ""
+
+#: src/Rest/FormsController.php:249
+#: assets/src/admin/errors.js:39
+msgid "Choose a connection."
+msgstr ""
+
+#: src/Rest/FormsController.php:288
+#: assets/src/admin/errors.js:144
+msgid "That form was not found in Kobo. It may have been deleted, or this account cannot see it."
+msgstr ""
+
+#: src/Rest/LogController.php:78
+msgid "Whether the debug log records sync events and errors."
+msgstr ""
+
+#: src/Rest/LogController.php:109
+msgid "Send \"enabled\" as true or false."
+msgstr ""
+
+#: src/Rest/RestController.php:73
+msgid "You are not allowed to manage Kobo connections."
+msgstr ""
+
+#: src/Rest/RestController.php:87
+#: assets/src/admin/errors.js:22
+#: assets/src/admin/errors.js:27
+msgid "Your session has expired. Reload the page and try again."
+msgstr ""
+
+#: src/Rest/RestController.php:109
+#: assets/src/admin/errors.js:79
+msgid "The server address must start with https://."
+msgstr ""
+
+#: src/Rest/RestController.php:110
+msgid "This server address points to a local or private network, which is not allowed. For a self-hosted Kobo server on a private network, add QONNECT_ALLOW_PRIVATE_SERVERS to wp-config.php."
+msgstr ""
+
+#: src/Rest/RestController.php:111
+#: assets/src/admin/errors.js:89
+msgid "Public Kobo servers must use the standard https port."
+msgstr ""
+
+#: src/Rest/RestController.php:112
+msgid "The server name could not be found. Check the address."
+msgstr ""
+
+#: src/Rest/RestController.php:116
+#: assets/src/admin/errors.js:74
+msgid "Enter the server address, for example https://kf.kobotoolbox.org."
+msgstr ""
+
+#. translators: %s: Kobo server host.
+#: src/Rest/RestController.php:138
+#, php-format
+msgid "%s reported a problem. Try again in a few minutes."
+msgstr ""
+
+#. translators: %s: Kobo server host.
+#: src/Rest/RestController.php:142
+#, php-format
+msgid "%s did not answer in time. Try again in a minute."
+msgstr ""
+
+#. translators: %s: Kobo server host.
+#: src/Rest/RestController.php:145
+#, php-format
+msgid "We couldn't reach %s. Check the URL or try again in a minute."
+msgstr ""
+
+#: src/Rest/RestController.php:148
+msgid "This URL doesn't look like a KoboToolbox server."
+msgstr ""
+
+#: src/Rest/RestController.php:151
+#: assets/src/admin/errors.js:130
+msgid "Kobo asked us to slow down. Try again shortly."
+msgstr ""
+
+#: src/Rest/RestController.php:156
+msgid "Kobo returned an unexpected error."
+msgstr ""
+
+#: src/Rest/RestController.php:163
+msgid "Kobo did not accept this token. Regenerate it under Account Settings → Security in Kobo and paste the new one."
+msgstr ""
+
+#: src/Rest/RestController.php:179
+msgid "Tokens cannot be encrypted on this site. Check that AUTH_KEY and SECURE_AUTH_SALT (or QONNECT_ENCRYPTION_KEY) are set in wp-config.php."
+msgstr ""
+
+#: src/Rest/RestController.php:186
+#: assets/src/admin/errors.js:67
+msgid "The change could not be saved. Try again."
+msgstr ""
+
+#: src/Rest/RestController.php:193
+msgid "That connection no longer exists."
+msgstr ""
+
+#: src/Rest/SyncController.php:238
+#: assets/src/admin/errors.js:217
+msgid "A sync of this form is running. Try again in a few minutes."
+msgstr ""
+
+#: src/Sync/Scheduler.php:83
+msgid "Every 15 minutes (Qonnect)"
+msgstr ""
+
+#: src/Sync/Scheduler.php:84
+msgid "Every 30 minutes (Qonnect)"
+msgstr ""
+
+#: src/Sync/Scheduler.php:85
+msgid "Every 6 hours (Qonnect)"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionForm.js:94
+msgid "Add a Kobo connection"
+msgstr ""
+
+#. translators: %s: connection name.
+#: assets/src/admin/connections/ConnectionForm.js:97
+#, js-format
+msgid "Rename %s"
+msgstr ""
+
+#. translators: %s: connection name.
+#: assets/src/admin/connections/ConnectionForm.js:102
+#, js-format
+msgid "Replace credentials for %s"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionForm.js:107
+msgid "Connect and save"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionForm.js:108
+msgid "Save name"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionForm.js:109
+msgid "Check and save"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionForm.js:134
+msgid "Some fields need attention."
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionForm.js:221
+#: assets/src/admin/forms/FormsList.js:60
+msgid "Checking with Kobo…"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionForm.js:233
+#: assets/src/admin/connections/DeleteConnectionDialog.js:75
+#: assets/src/admin/shared/DeleteDataDialog.js:137
+msgid "Cancel"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionsPage.js:30
+#: assets/src/admin/status/StatusPage.js:78
+msgid "Never"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionsPage.js:50
+#: assets/src/admin/status/StatusPage.js:307
+msgid "Needs a new token"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionsPage.js:51
+msgid "Connected"
+msgstr ""
+
+#. translators: %s: Kobo username.
+#: assets/src/admin/connections/ConnectionsPage.js:115
+#, js-format
+msgid "Connected as %s."
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionsPage.js:118
+msgid "Name saved."
+msgstr ""
+
+#. translators: %s: Kobo username.
+#: assets/src/admin/connections/ConnectionsPage.js:121
+#, js-format
+msgid "Credentials replaced. Connected as %s."
+msgstr ""
+
+#. translators: 1: connection name, 2: Kobo username.
+#: assets/src/admin/connections/ConnectionsPage.js:141
+#, js-format
+msgid "%1$s works. Connected as %2$s."
+msgstr ""
+
+#. translators: 1: connection or form name, 2: what went wrong.
+#: assets/src/admin/connections/ConnectionsPage.js:157
+#: assets/src/admin/forms/FormsList.js:250
+#, js-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#. translators: %s: connection name.
+#: assets/src/admin/connections/ConnectionsPage.js:179
+#, js-format
+msgid "Deleted %s."
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionsPage.js:195
+#: assets/src/admin/connections/ConnectionsPage.js:281
+msgid "Kobo connections"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionsPage.js:202
+msgid "Add connection"
+msgstr ""
+
+#. translators: %s: connection name.
+#: assets/src/admin/connections/ConnectionsPage.js:235
+#, js-format
+msgid "Re-enter token for %s"
+msgstr ""
+
+#. translators: %s: connection name.
+#: assets/src/admin/connections/ConnectionsPage.js:252
+#, js-format
+msgid "%s: Your token needs to be re-entered. The saved token can no longer be read, for example because the site’s security keys changed."
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionsPage.js:265
+msgid "Loading connections…"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionsPage.js:271
+msgid "No connections yet. Add your Kobo account to get started."
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionsPage.js:286
+#: assets/src/admin/connections/ConnectionsPage.js:316
+#: assets/src/admin/connections/fields.js:25
+msgid "Name"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionsPage.js:289
+#: assets/src/admin/connections/ConnectionsPage.js:324
+msgid "Server"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionsPage.js:292
+#: assets/src/admin/connections/ConnectionsPage.js:332
+msgid "Kobo username"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionsPage.js:301
+#: assets/src/admin/connections/ConnectionsPage.js:352
+msgid "Last verified"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionsPage.js:307
+#: assets/src/admin/connections/ConnectionsPage.js:371
+#: assets/src/admin/forms/FormsList.js:443
+#: assets/src/admin/forms/FormsList.js:556
+#: assets/src/admin/status/StatusPage.js:129
+#: assets/src/admin/status/StatusPage.js:370
+msgid "Actions"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionsPage.js:379
+msgid "Checking…"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionsPage.js:383
+msgid "Verify"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionsPage.js:398
+msgid "Rename"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionsPage.js:411
+msgid "Replace credentials"
+msgstr ""
+
+#: assets/src/admin/connections/ConnectionsPage.js:424
+msgid "Delete"
+msgstr ""
+
+#. translators: %s: connection name.
+#: assets/src/admin/connections/DeleteConnectionDialog.js:40
+#, js-format
+msgid "Delete %s?"
+msgstr ""
+
+#: assets/src/admin/connections/DeleteConnectionDialog.js:53
+msgid "This deletes the connection from this site, together with its registered forms and their field settings. Synced data for those forms will no longer be shown. Nothing is deleted in Kobo."
+msgstr ""
+
+#: assets/src/admin/connections/DeleteConnectionDialog.js:67
+msgid "Delete connection"
+msgstr ""
+
+#: assets/src/admin/connections/fields.js:32
+msgid "For your reference, for example \"Field survey account\"."
+msgstr ""
+
+#: assets/src/admin/connections/fields.js:61
+msgid "Kobo server"
+msgstr ""
+
+#: assets/src/admin/connections/fields.js:72
+msgid "Server address"
+msgstr ""
+
+#: assets/src/admin/connections/fields.js:79
+msgid "The address you open Kobo at, starting with https://."
+msgstr ""
+
+#: assets/src/admin/connections/fields.js:128
+msgid "API token"
+msgstr ""
+
+#: assets/src/admin/connections/fields.js:134
+msgid "Stored encrypted. It is never shown again after saving."
+msgstr ""
+
+#: assets/src/admin/connections/fields.js:145
+msgid "Where do I find this?"
+msgstr ""
+
+#: assets/src/admin/connections/fields.js:149
+msgid "In Kobo, open Account Settings, then Security, and copy your API key."
+msgstr ""
+
+#: assets/src/admin/errors.js:17
+msgid "You do not have permission to manage Kobo connections."
+msgstr ""
+
+#: assets/src/admin/errors.js:34
+msgid "That connection no longer exists. Reload the page."
+msgstr ""
+
+#: assets/src/admin/errors.js:43
+msgid "The name can be at most 100 characters."
+msgstr ""
+
+#: assets/src/admin/errors.js:55
+msgid "Kobo did not accept this token. Create a new one in Kobo under Account Settings → Security and paste it here."
+msgstr ""
+
+#: assets/src/admin/errors.js:60
+msgid "Your token needs to be re-entered."
+msgstr ""
+
+#: assets/src/admin/errors.js:62
+msgid "Tokens cannot be stored safely on this site. Ask your host to check that the WordPress security keys (AUTH_KEY and SECURE_AUTH_SALT) are set in wp-config.php."
+msgstr ""
+
+#: assets/src/admin/errors.js:84
+msgid "This address points to a local or private network, which is not allowed. For a self-hosted Kobo server on a private network, your site administrator can add QONNECT_ALLOW_PRIVATE_SERVERS to wp-config.php."
+msgstr ""
+
+#: assets/src/admin/errors.js:94
+msgid "We could not find a server with that name. Check the address."
+msgstr ""
+
+#: assets/src/admin/errors.js:99
+msgid "This address does not look like a KoboToolbox server."
+msgstr ""
+
+#: assets/src/admin/errors.js:106
+msgid "We could not reach the Kobo server. Check the address and that your site can connect to the internet, then try again."
+msgstr ""
+
+#: assets/src/admin/errors.js:111
+msgid "The Kobo server did not answer in time. Try again in a minute."
+msgstr ""
+
+#: assets/src/admin/errors.js:116
+msgid "The Kobo server reported a problem. Try again in a few minutes."
+msgstr ""
+
+#. translators: %d: number of seconds.
+#: assets/src/admin/errors.js:124
+#, js-format
+msgid "Kobo asked us to slow down. Try again in %d seconds."
+msgstr ""
+
+#: assets/src/admin/errors.js:135
+msgid "Kobo returned an unexpected error. Try again later."
+msgstr ""
+
+#: assets/src/admin/errors.js:154
+msgid "This form is not deployed in Kobo yet. Deploy it in Kobo, then try again."
+msgstr ""
+
+#: assets/src/admin/errors.js:164
+msgid "The field choices could not be read. Reload the page and try again."
+msgstr ""
+
+#: assets/src/admin/errors.js:169
+msgid "Some fields are no longer in this form. Re-import the form and try again."
+msgstr ""
+
+#: assets/src/admin/errors.js:174
+msgid "Each field must be shared or not shared."
+msgstr ""
+
+#: assets/src/admin/errors.js:184
+msgid "One of the settings has a value that is not allowed."
+msgstr ""
+
+#: assets/src/admin/errors.js:189
+msgid "This form shares only summary counts, so its submissions cannot be shown here."
+msgstr ""
+
+#: assets/src/admin/errors.js:195
+msgid "This form shares only summary counts. Confirm that its filtered counts may show exact small groups."
+msgstr ""
+
+#: assets/src/admin/errors.js:200
+msgid "That box cannot be dismissed. Reload the page and try again."
+msgstr ""
+
+#: assets/src/admin/errors.js:205
+msgid "The debug log setting could not be read. Reload the page and try again."
+msgstr ""
+
+#: assets/src/admin/errors.js:210
+msgid "The publish setting could not be read. Reload the page and try again."
+msgstr ""
+
+#: assets/src/admin/errors.js:229
+msgid "Too many fields were requested. Choose fewer fields."
+msgstr ""
+
+#: assets/src/admin/errors.js:234
+msgid "This table cannot be sorted by that field."
+msgstr ""
+
+#: assets/src/admin/errors.js:239
+msgid "This table cannot be filtered by that field."
+msgstr ""
+
+#: assets/src/admin/errors.js:244
+msgid "The date range is not valid. Use dates in year, month, day order."
+msgstr ""
+
+#: assets/src/admin/errors.js:254
+msgid "This form has no shared location field, so it cannot be shown on a map."
+msgstr ""
+
+#: assets/src/admin/errors.js:259
+msgid "The map will be available after the next sync."
+msgstr ""
+
+#: assets/src/admin/errors.js:264
+msgid "The map area is not valid."
+msgstr ""
+
+#. translators: %d: number of seconds.
+#: assets/src/admin/errors.js:269
+#, js-format
+msgid "Too many requests. Try again in %d seconds."
+msgstr ""
+
+#: assets/src/admin/errors.js:275
+msgid "Too many requests. Try again shortly."
+msgstr ""
+
+#: assets/src/admin/errors.js:282
+msgid "Your browser could not reach this site. Check your internet connection and try again."
+msgstr ""
+
+#: assets/src/admin/errors.js:287
+msgid "The site sent an unexpected response. Reload the page and try again."
+msgstr ""
+
+#: assets/src/admin/errors.js:292
+msgid "The site did not recognise this request. Check that the Qonnect plugin is active and up to date."
+msgstr ""
+
+#. translators: %s: error code, for support.
+#: assets/src/admin/errors.js:347
+#, js-format
+msgid "Something went wrong (%s). Try again, and contact support if it keeps happening."
+msgstr ""
+
+#. translators: %s: field label.
+#: assets/src/admin/forms/ConfirmShareDialog.js:28
+#, js-format
+msgid "Share \"%s\"?"
+msgstr ""
+
+#: assets/src/admin/forms/ConfirmShareDialog.js:36
+msgid "This field may contain personal data:"
+msgstr ""
+
+#: assets/src/admin/forms/ConfirmShareDialog.js:47
+msgid "Shared fields are copied to this site and can be shown to visitors through blocks and shortcodes. Share it only if the people who answered agreed to that."
+msgstr ""
+
+#: assets/src/admin/forms/ConfirmShareDialog.js:58
+msgid "Share this field"
+msgstr ""
+
+#: assets/src/admin/forms/ConfirmShareDialog.js:65
+msgid "Keep it blocked"
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:45
+msgid "Every 15 minutes"
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:46
+msgid "Every 30 minutes"
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:47
+msgid "Every hour (default)"
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:48
+msgid "Every 6 hours"
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:49
+msgid "Every 12 hours"
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:50
+msgid "Once a day"
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:63
+msgid "Site default (Settings, General)"
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:70
+msgid "31 January 2026"
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:83
+msgid "Site default (site language)"
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:133
+msgid "Minimum group size"
+msgstr ""
+
+#. translators: 1: lowest size; 2: highest; 3: default.
+#: assets/src/admin/forms/DisplaySettings.js:136
+#, js-format
+msgid "Counts combine answers given by fewer people than this, so no small group can identify anyone. %1$d to %2$d; %3$d by default."
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:203
+msgid "Display settings saved."
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:229
+msgid "Display settings"
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:232
+msgid "How blocks and shortcodes show this form’s data on your site."
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:252
+msgid "Label language"
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:256
+msgid "Form default"
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:274
+msgid "Date format"
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:287
+msgid "Number format"
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:308
+msgid "Aggregate only"
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:309
+msgid "Visitors see only summary counts of this form: tables and maps show nothing, and a count can use one filter at most."
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:319
+msgid "Sync every"
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:320
+msgid "How often new and changed submissions are copied from Kobo."
+msgstr ""
+
+#. translators: %d: number of changed settings.
+#: assets/src/admin/forms/DisplaySettings.js:354
+#, js-format
+msgid "Save display settings (%d changed)"
+msgstr ""
+
+#: assets/src/admin/forms/DisplaySettings.js:360
+msgid "Save display settings"
+msgstr ""
+
+#: assets/src/admin/forms/ExactGroupsDialog.js:13
+msgid "Exact groups are shown; small groups may identify people."
+msgstr ""
+
+#: assets/src/admin/forms/ExactGroupsDialog.js:33
+msgid "Show exact small groups?"
+msgstr ""
+
+#. translators: %s: form name.
+#: assets/src/admin/forms/ExactGroupsDialog.js:44
+#, js-format
+msgid "“%s” shares only summary counts. With its minimum group size off, filtered counts will show exact small groups, even a group of one person, which can identify people."
+msgstr ""
+
+#: assets/src/admin/forms/ExactGroupsDialog.js:59
+msgid "Show exact groups"
+msgstr ""
+
+#: assets/src/admin/forms/ExactGroupsDialog.js:66
+msgid "Keep the minimum group size"
+msgstr ""
+
+#. translators: 1: shared fields, 2: all fields.
+#: assets/src/admin/forms/FieldSelector.js:54
+#, js-format
+msgid "%1$d of %2$d fields shared"
+msgstr ""
+
+#. translators: %d: number of fields.
+#: assets/src/admin/forms/FieldSelector.js:67
+#, js-format
+msgid "%d blocked"
+msgid_plural "%d blocked"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of fields.
+#: assets/src/admin/forms/FieldSelector.js:83
+#, js-format
+msgid "%d shared field may contain personal data"
+msgid_plural "%d shared fields may contain personal data"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/admin/forms/FieldSelector.js:127
+msgid "not saved"
+msgstr ""
+
+#. translators: %s: field label.
+#: assets/src/admin/forms/FieldSelector.js:136
+#, js-format
+msgid "Privacy warnings for %s"
+msgstr ""
+
+#: assets/src/admin/forms/FieldSelector.js:168
+msgid "Fields no longer in the form"
+msgstr ""
+
+#: assets/src/admin/forms/FieldSelector.js:174
+msgid "These fields were removed in Kobo. Their settings are kept in case they come back, but they are never shared while they are missing."
+msgstr ""
+
+#: assets/src/admin/forms/FieldSelector.js:185
+msgid "was shared before it was removed"
+msgstr ""
+
+#: assets/src/admin/forms/FieldSelector.js:189
+msgid "was blocked"
+msgstr ""
+
+#. translators: %s: date.
+#: assets/src/admin/forms/FieldSelector.js:193
+#, js-format
+msgid "missing since %s"
+msgstr ""
+
+#: assets/src/admin/forms/FieldSelector.js:196
+#: assets/src/admin/forms/PublishSwitch.js:117
+msgid "unknown"
+msgstr ""
+
+#. translators: 1: shared fields, 2: all fields.
+#: assets/src/admin/forms/FieldSelector.js:341
+#, js-format
+msgid "Saved. %1$d of %2$d fields are shared."
+msgstr ""
+
+#. translators: %s: form name.
+#: assets/src/admin/forms/FieldSelector.js:390
+#, js-format
+msgid "Choose fields: %s"
+msgstr ""
+
+#: assets/src/admin/forms/FieldSelector.js:396
+msgid "Only the fields you share are copied to this site. Everything else stays in Kobo. New fields start blocked."
+msgstr ""
+
+#: assets/src/admin/forms/FieldSelector.js:428
+msgid "Show labels in"
+msgstr ""
+
+#: assets/src/admin/forms/FieldSelector.js:442
+msgid "This form has no questions that store answers."
+msgstr ""
+
+#: assets/src/admin/forms/FieldSelector.js:455
+msgid "Questions"
+msgstr ""
+
+#: assets/src/admin/forms/FieldSelector.js:462
+msgid "Repeat group"
+msgstr ""
+
+#: assets/src/admin/forms/FieldSelector.js:492
+msgid "Sharing summary"
+msgstr ""
+
+#. translators: %d: number of changed fields.
+#: assets/src/admin/forms/FieldSelector.js:518
+#, js-format
+msgid "Save %d change"
+msgid_plural "Save %d changes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/admin/forms/FieldSelector.js:526
+msgid "No changes to save"
+msgstr ""
+
+#: assets/src/admin/forms/FieldSelector.js:538
+msgid "Undo changes"
+msgstr ""
+
+#: assets/src/admin/forms/FieldSelector.js:595
+msgid "← Back to forms"
+msgstr ""
+
+#: assets/src/admin/forms/fieldText.js:14
+#: assets/src/blocks/count/edit.js:161
+msgid "Text"
+msgstr ""
+
+#: assets/src/admin/forms/fieldText.js:15
+msgid "Whole number"
+msgstr ""
+
+#: assets/src/admin/forms/fieldText.js:16
+msgid "Decimal number"
+msgstr ""
+
+#: assets/src/admin/forms/fieldText.js:17
+msgid "Single choice"
+msgstr ""
+
+#: assets/src/admin/forms/fieldText.js:18
+msgid "Multiple choice"
+msgstr ""
+
+#: assets/src/admin/forms/fieldText.js:19
+msgid "Date"
+msgstr ""
+
+#: assets/src/admin/forms/fieldText.js:20
+msgid "Date and time"
+msgstr ""
+
+#: assets/src/admin/forms/fieldText.js:21
+msgid "Location"
+msgstr ""
+
+#: assets/src/admin/forms/fieldText.js:22
+msgid "Photo"
+msgstr ""
+
+#: assets/src/admin/forms/fieldText.js:23
+msgid "Audio"
+msgstr ""
+
+#: assets/src/admin/forms/fieldText.js:24
+msgid "Video"
+msgstr ""
+
+#: assets/src/admin/forms/fieldText.js:25
+msgid "File"
+msgstr ""
+
+#: assets/src/admin/forms/fieldText.js:26
+msgid "Calculation"
+msgstr ""
+
+#: assets/src/admin/forms/fieldText.js:28
+msgid "Other"
+msgstr ""
+
+#: assets/src/admin/forms/fieldText.js:40
+msgid "Free text: people may type names or other personal details."
+msgstr ""
+
+#: assets/src/admin/forms/fieldText.js:45
+msgid "Location: shows where someone was."
+msgstr ""
+
+#: assets/src/admin/forms/fieldText.js:50
+msgid "Photo, audio, video or file: may show or identify people."
+msgstr ""
+
+#: assets/src/admin/forms/fieldText.js:55
+msgid "The question name suggests personal data, such as a name, phone number or ID."
+msgstr ""
+
+#: assets/src/admin/forms/fieldText.js:60
+msgid "May contain personal data."
+msgstr ""
+
+#: assets/src/admin/forms/format.js:36
+#: assets/src/admin/forms/FormsList.js:48
+msgid "Unknown"
+msgstr ""
+
+#: assets/src/admin/forms/format.js:48
+msgid "Default"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:44
+msgid "Allowed"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:47
+msgid "Not allowed"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:63
+msgid "Refresh from Kobo"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:64
+msgid "Import"
+msgstr ""
+
+#. translators: 1: form name, 2: number of fields.
+#: assets/src/admin/forms/FormsList.js:102
+#, js-format
+msgid "Imported %1$s with %2$d fields. Every field is blocked until you choose to share it."
+msgstr ""
+
+#. translators: %s: form name.
+#: assets/src/admin/forms/FormsList.js:111
+#, js-format
+msgid "Refreshed %s from Kobo."
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:133
+msgid "Choose fields to share"
+msgstr ""
+
+#. translators: %d: page number.
+#: assets/src/admin/forms/FormsList.js:214
+#, js-format
+msgid "Page %d"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:274
+msgid "Add a Kobo connection first, then come back to import its forms."
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:279
+#: assets/src/admin/forms/FormsList.js:352
+msgid "Go to Connections"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:304
+msgid "Kobo connection"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:311
+msgid "Choose a connection"
+msgstr ""
+
+#. translators: %s: connection name.
+#: assets/src/admin/forms/FormsList.js:334
+#, js-format
+msgid "Forms in %s"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:372
+msgid "Choose a connection to see its forms."
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:381
+msgid "No forms found in this Kobo account."
+msgstr ""
+
+#. translators: 1: page number, 2: number of pages.
+#: assets/src/admin/forms/FormsList.js:393
+#, js-format
+msgid "Kobo forms, page %1$d of %2$d"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:404
+#: assets/src/admin/forms/FormsList.js:502
+#: assets/src/admin/status/StatusPage.js:92
+#: assets/src/admin/status/StatusPage.js:328
+#: assets/src/blocks/count/edit.js:158
+#: assets/src/blocks/form/edit.js:66
+#: assets/src/blocks/map/edit.js:85
+#: assets/src/blocks/shared/FormPicker.js:43
+#: assets/src/blocks/table/edit.js:65
+msgid "Form"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:407
+#: assets/src/admin/forms/FormsList.js:506
+msgid "Deployed"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:413
+#: assets/src/admin/forms/FormsList.js:511
+msgid "Submissions"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:419
+#: assets/src/admin/forms/FormsList.js:516
+msgid "Last submission"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:425
+#: assets/src/admin/forms/FormsList.js:526
+msgid "Anonymous submissions"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:431
+#: assets/src/admin/forms/FormsList.js:532
+msgid "Embedded form"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:437
+#: assets/src/admin/forms/FormsList.js:549
+msgid "On this site"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:479
+msgid "Kobo forms"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:508
+#: assets/src/admin/status/StatusPage.js:99
+msgid "Yes"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:509
+msgid "No, draft only"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:521
+msgid "None yet"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:551
+msgid "Imported"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:552
+msgid "Not imported"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:560
+msgid "Deploy it in Kobo to import it."
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:578
+#: assets/src/admin/privacy/PrivacyPage.js:197
+msgid "Choose fields"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:604
+msgid "Form list pages"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:612
+msgid "Previous page"
+msgstr ""
+
+#. translators: 1: page number, 2: number of pages, 3: number of forms.
+#: assets/src/admin/forms/FormsList.js:617
+#, js-format
+msgid "Page %1$d of %2$d (%3$d forms)"
+msgstr ""
+
+#: assets/src/admin/forms/FormsList.js:632
+msgid "Next page"
+msgstr ""
+
+#: assets/src/admin/forms/ImportChanges.js:22
+msgid "question type"
+msgstr ""
+
+#: assets/src/admin/forms/ImportChanges.js:24
+msgid "repeat group"
+msgstr ""
+
+#: assets/src/admin/forms/ImportChanges.js:26
+msgid "choices"
+msgstr ""
+
+#: assets/src/admin/forms/ImportChanges.js:28
+msgid "labels"
+msgstr ""
+
+#: assets/src/admin/forms/ImportChanges.js:109
+msgid "Shared"
+msgstr ""
+
+#. translators: %s: field path.
+#: assets/src/admin/forms/ImportChanges.js:117
+#, js-format
+msgid "Share %s"
+msgstr ""
+
+#: assets/src/admin/forms/ImportChanges.js:121
+msgid "Share"
+msgstr ""
+
+#: assets/src/admin/forms/ImportChanges.js:149
+msgid "No fields changed since the last import."
+msgstr ""
+
+#. translators: %d: number of fields.
+#: assets/src/admin/forms/ImportChanges.js:169
+#, js-format
+msgid "%d new field"
+msgid_plural "%d new fields"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/admin/forms/ImportChanges.js:177
+msgid "New fields are blocked until you choose to share them."
+msgstr ""
+
+#. translators: %d: number of fields.
+#: assets/src/admin/forms/ImportChanges.js:190
+#, js-format
+msgid "%d field removed from the form"
+msgid_plural "%d fields removed from the form"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/admin/forms/ImportChanges.js:198
+msgid "Their settings are kept in case they come back, but they are never shared."
+msgstr ""
+
+#. translators: %d: number of fields.
+#: assets/src/admin/forms/ImportChanges.js:207
+#, js-format
+msgid "%d field changed"
+msgid_plural "%d fields changed"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of fields.
+#: assets/src/admin/forms/ImportChanges.js:220
+#, js-format
+msgid "%d field blocked again"
+msgid_plural "%d fields blocked again"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/admin/forms/ImportChanges.js:228
+msgid "These shared fields may now contain personal data, so they were set back to blocked. Check them and confirm again if you still want to share them."
+msgstr ""
+
+#: assets/src/admin/forms/LoginWarning.js:29
+msgid "Visitors must log in to Kobo"
+msgstr ""
+
+#: assets/src/admin/forms/LoginWarning.js:34
+msgid "Visitors may have to log in to Kobo"
+msgstr ""
+
+#: assets/src/admin/forms/LoginWarning.js:39
+msgid "Anyone can submit"
+msgstr ""
+
+#: assets/src/admin/forms/LoginWarning.js:52
+msgid "This form accepts submissions only from people logged in to Kobo, so visitors to your site would see a Kobo login screen instead of the form. In Kobo, turn on \"Allow submissions to this form without a username and password\" for the project, then refresh the form here."
+msgstr ""
+
+#: assets/src/admin/forms/LoginWarning.js:57
+msgid "Qonnect could not confirm that visitors can submit this form without logging in to Kobo. If visitors see a Kobo login screen, turn on \"Allow submissions to this form without a username and password\" for the project in Kobo."
+msgstr ""
+
+#: assets/src/admin/forms/LoginWarning.js:72
+msgid "How to allow submissions without a login in Kobo"
+msgstr ""
+
+#: assets/src/admin/forms/PublishSwitch.js:46
+msgid "Published. The shared fields of this form are now public."
+msgstr ""
+
+#: assets/src/admin/forms/PublishSwitch.js:50
+msgid "Unpublished. Visitors can no longer see this form’s data."
+msgstr ""
+
+#: assets/src/admin/forms/PublishSwitch.js:74
+msgid "Publish data"
+msgstr ""
+
+#: assets/src/admin/forms/PublishSwitch.js:90
+msgid "Publish this form’s shared fields on this site"
+msgstr ""
+
+#: assets/src/admin/forms/PublishSwitch.js:94
+msgid "Once published, every shared field is public: anyone can read it on pages with a Qonnect block or through this site’s data API, without logging in. Fields you have not shared are never published. Turning this off hides the data again at once."
+msgstr ""
+
+#. translators: 1: number of shared fields, 2: date.
+#: assets/src/admin/forms/PublishSwitch.js:108
+#, js-format
+msgid "Published: %1$d shared field is public (since %2$s)."
+msgid_plural "Published: %1$d shared fields are public (since %2$s)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/admin/forms/PublishSwitch.js:120
+msgid "Not published: blocks and the data API show nothing from this form."
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:33
+msgid "Not published: visitors see nothing from this form."
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:39
+msgid "Published, but no field is shared, so visitors see only the number of submissions."
+msgstr ""
+
+#. translators: %d: number of fields.
+#: assets/src/admin/privacy/PrivacyPage.js:46
+#, js-format
+msgid "Published: anyone can read the %d shared field below, on pages with Qonnect blocks or through this site’s data API."
+msgid_plural "Published: anyone can read the %d shared fields below, on pages with Qonnect blocks or through this site’s data API."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:89
+#: assets/src/admin/status/StatusPage.js:97
+#: assets/src/admin/status/StatusPage.js:334
+msgid "Published"
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:90
+msgid "Not published"
+msgstr ""
+
+#. translators: 1: number of submissions, 2: date.
+#: assets/src/admin/privacy/PrivacyPage.js:97
+#, js-format
+msgid "%1$d submission stored on this site; last sync %2$s."
+msgid_plural "%1$d submissions stored on this site; last sync %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:106
+#: assets/src/admin/status/StatusPage.js:409
+msgid "never"
+msgstr ""
+
+#. translators: %d: number of fields.
+#: assets/src/admin/privacy/PrivacyPage.js:116
+#, js-format
+msgid "%d shared field may contain personal data:"
+msgid_plural "%d shared fields may contain personal data:"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of fields.
+#: assets/src/admin/privacy/PrivacyPage.js:142
+#, js-format
+msgid "Shared fields (%d)"
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:153
+msgid "May contain personal data"
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:164
+msgid "No field is shared. Nothing from this form’s answers is copied to this site."
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:171
+msgid "Stored on this site"
+msgstr ""
+
+#. translators: %s: list of field labels.
+#: assets/src/admin/privacy/PrivacyPage.js:176
+#, js-format
+msgid "Answers to: %s."
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:181
+msgid "No answers yet (the form has not been synced since fields were shared)."
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:185
+msgid "For each submission also its Kobo ID, submission time and validation status, and its coordinates when a location question is shared. Nothing else from Kobo is stored."
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:207
+#: assets/src/admin/shared/DeleteDataDialog.js:126
+#: assets/src/admin/status/StatusPage.js:148
+msgid "Delete stored data"
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:253
+msgid "This page shows, form by form, what this site copied from Kobo and what visitors can see. Only the fields you share are copied; everything else stays in Kobo. Deleting stored data here removes only this site’s copy: nothing is ever deleted in Kobo."
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:276
+msgid "No forms are registered, so nothing is stored."
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:295
+msgid "Before you publish"
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:299
+msgid "Show the checklist"
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:306
+msgid "Is any shared field a name, phone number, address or ID number?"
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:312
+msgid "Could a free-text answer contain names or other personal details?"
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:318
+msgid "Could a location point to a person’s home, or identify someone in a small village?"
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:324
+msgid "Did respondents agree that their answers may be published?"
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:330
+msgid "Does your privacy policy say what this site stores and shows? WordPress suggests text for it under Settings, Privacy, Policy guide."
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:338
+msgid "As the site owner you decide what is collected and published (you are the data controller under laws such as the GDPR and Nigeria’s Data Protection Act 2023); Qonnect is software you run."
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:348
+msgid "Suggested privacy policy text (Policy guide)"
+msgstr ""
+
+#: assets/src/admin/privacy/PrivacyPage.js:356
+msgid "Kobo’s help on project sharing settings"
+msgstr ""
+
+#. translators: 1: number of submissions, 2: form name.
+#: assets/src/admin/privacy/PrivacyPage.js:374
+#: assets/src/admin/status/StatusPage.js:566
+#, js-format
+msgid "Deleted %1$d stored submission of %2$s. Nothing was deleted in Kobo."
+msgid_plural "Deleted %1$d stored submissions of %2$s. Nothing was deleted in Kobo."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/admin/servers.js:21
+msgid "Global (kf.kobotoolbox.org)"
+msgstr ""
+
+#: assets/src/admin/servers.js:28
+msgid "European Union (eu.kobotoolbox.org)"
+msgstr ""
+
+#: assets/src/admin/servers.js:35
+msgid "Custom URL"
+msgstr ""
+
+#. translators: %s: form name.
+#: assets/src/admin/shared/DeleteDataDialog.js:57
+#, js-format
+msgid "Delete the stored data of %s?"
+msgstr ""
+
+#. translators: %d: number of submissions.
+#: assets/src/admin/shared/DeleteDataDialog.js:76
+#, js-format
+msgid "This deletes the %d submission this site copied from Kobo, with its cached pages."
+msgid_plural "This deletes the %d submissions this site copied from Kobo, with their cached pages."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/admin/shared/DeleteDataDialog.js:84
+msgid "This deletes the submissions this site copied from Kobo, with their cached pages."
+msgstr ""
+
+#: assets/src/admin/shared/DeleteDataDialog.js:91
+msgid "Nothing is deleted in Kobo."
+msgstr ""
+
+#: assets/src/admin/shared/DeleteDataDialog.js:96
+msgid "The form, its field choices and its settings stay. The next sync copies the shared fields again; to stop that, unpublish the form or block its fields first."
+msgstr ""
+
+#. translators: %s: form name.
+#: assets/src/admin/shared/DeleteDataDialog.js:107
+#, js-format
+msgid "Type the form’s name to confirm: %s"
+msgstr ""
+
+#: assets/src/admin/status/DebugLogPanel.js:51
+msgid "Debug log"
+msgstr ""
+
+#: assets/src/admin/status/DebugLogPanel.js:54
+msgid "Off unless you need it. When on, it keeps sync events and the reasons for errors, with form numbers and counts. It never keeps tokens, survey answers or Kobo’s responses. It holds the newest entries only, up to the limit below."
+msgstr ""
+
+#: assets/src/admin/status/DebugLogPanel.js:75
+msgid "Record sync events and errors"
+msgstr ""
+
+#: assets/src/admin/status/DebugLogPanel.js:85
+msgid "The debug log is on."
+msgstr ""
+
+#: assets/src/admin/status/DebugLogPanel.js:89
+msgid "The debug log is off."
+msgstr ""
+
+#. translators: 1: number of entries, 2: the most kept.
+#: assets/src/admin/status/DebugLogPanel.js:99
+#, js-format
+msgid "%1$d entry (the newest %2$d are kept)."
+msgid_plural "%1$d entries (the newest %2$d are kept)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/admin/status/DebugLogPanel.js:116
+msgid "Refresh"
+msgstr ""
+
+#: assets/src/admin/status/DebugLogPanel.js:126
+msgid "The debug log is empty."
+msgstr ""
+
+#: assets/src/admin/status/DebugLogPanel.js:133
+msgid "Clear log"
+msgstr ""
+
+#: assets/src/admin/status/DebugLogPanel.js:140
+msgid "Debug log, newest first"
+msgstr ""
+
+#: assets/src/admin/status/DebugLogPanel.js:148
+msgid "Time"
+msgstr ""
+
+#: assets/src/admin/status/DebugLogPanel.js:154
+msgid "Level"
+msgstr ""
+
+#: assets/src/admin/status/DebugLogPanel.js:160
+msgid "Area"
+msgstr ""
+
+#: assets/src/admin/status/DebugLogPanel.js:166
+msgid "Message"
+msgstr ""
+
+#: assets/src/admin/status/DebugLogPanel.js:192
+msgid "No entries."
+msgstr ""
+
+#: assets/src/admin/status/ProInfoBox.js:51
+msgid "Qonnect Pro"
+msgstr ""
+
+#: assets/src/admin/status/ProInfoBox.js:58
+msgid "Dismiss"
+msgstr ""
+
+#: assets/src/admin/status/ProInfoBox.js:62
+msgid "Qonnect Pro is a separate plugin with more ways to show your results, such as:"
+msgstr ""
+
+#: assets/src/admin/status/ProInfoBox.js:68
+msgid "Charts"
+msgstr ""
+
+#: assets/src/admin/status/ProInfoBox.js:70
+msgid "Instant sync of new submissions"
+msgstr ""
+
+#: assets/src/admin/status/ProInfoBox.js:76
+msgid "Forms that open with the visitor’s details filled in"
+msgstr ""
+
+#: assets/src/admin/status/ProInfoBox.js:84
+msgid "About Qonnect Pro"
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:79
+msgid "Waiting for its next run"
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:81
+msgid "Syncing now"
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:83
+msgid "Stopped after repeated failures. Sync now to try again."
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:100
+msgid "No"
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:102
+#: assets/src/admin/status/StatusPage.js:340
+msgid "Stored"
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:105
+#: assets/src/admin/status/StatusPage.js:346
+msgid "Last run"
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:108
+#: assets/src/admin/status/StatusPage.js:352
+msgid "Next run"
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:111
+msgid "Not scheduled"
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:115
+#: assets/src/admin/status/StatusPage.js:358
+msgid "Failures in a row"
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:122
+#: assets/src/admin/status/StatusPage.js:364
+msgid "Last problem"
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:125
+#: assets/src/admin/status/statusText.js:95
+msgid "None"
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:138
+msgid "Sync now"
+msgstr ""
+
+#. translators: %s: form name.
+#: assets/src/admin/status/StatusPage.js:194
+#, js-format
+msgid "Sync of %s started. It runs in the background; refresh this page in a minute to see the result."
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:219
+msgid "System report copied. It has no tokens and no survey answers."
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:227
+msgid "The report could not be copied. Your browser may not allow it on this page."
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:266
+msgid "Copy system report"
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:292
+msgid "No forms are registered yet. Add a connection, then import a form under Forms."
+msgstr ""
+
+#. translators: %s: connection name.
+#: assets/src/admin/status/StatusPage.js:318
+#, js-format
+msgid "Sync status of the forms of %s"
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:398
+msgid "Scheduled syncs"
+msgstr ""
+
+#. translators: 1: time, 2: time.
+#: assets/src/admin/status/StatusPage.js:403
+#, js-format
+msgid "Last check of the schedule: %1$s. Next check: %2$s."
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:413
+msgid "not scheduled"
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:420
+msgid "WP-Cron is turned off on this site (DISABLE_WP_CRON), so syncs run only when your server runs WordPress’s scheduled tasks. Add this line to your server’s crontab (crontab -e), or ask your host to:"
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:429
+msgid "It asks WordPress to run due tasks every five minutes. With WP-CLI you can use “wp cron event run --due-now” instead."
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:438
+msgid "WP-Cron has not run for over two hours. It runs when someone visits the site, so a quiet site syncs late. A server cron job makes syncs regular."
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:446
+msgid "WP-Cron is running. Syncs run when visitors load pages; a server cron job makes them more regular on quiet sites."
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:459
+msgid "Visitor requests"
+msgstr ""
+
+#. translators: %d: requests per minute.
+#: assets/src/admin/status/StatusPage.js:464
+#, js-format
+msgid "Each visitor may make %d requests a minute for survey data."
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:471
+msgid "Visitors are counted by their IP address."
+msgstr ""
+
+#. translators: %d: number of trusted proxy ranges.
+#: assets/src/admin/status/StatusPage.js:477
+#, js-format
+msgid "Visitors are counted by the address forwarded by %d trusted proxy range."
+msgid_plural "Visitors are counted by the address forwarded by %d trusted proxy ranges."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of entries.
+#: assets/src/admin/status/StatusPage.js:490
+#, js-format
+msgid "%d entry in QONNECT_TRUSTED_PROXIES is not a valid address or range and is ignored."
+msgid_plural "%d entries in QONNECT_TRUSTED_PROXIES are not valid addresses or ranges and are ignored."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/src/admin/status/StatusPage.js:502
+msgid "If this site is behind a proxy or CDN, every visitor shares the proxy’s address and its limit. List the proxy’s addresses in the QONNECT_TRUSTED_PROXIES constant in wp-config.php so visitors are counted one by one."
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:515
+msgid "Environment"
+msgstr ""
+
+#. translators: %s: version.
+#: assets/src/admin/status/StatusPage.js:521
+#, js-format
+msgid "Plugin %s"
+msgstr ""
+
+#. translators: %s: version.
+#: assets/src/admin/status/StatusPage.js:528
+#, js-format
+msgid "WordPress %s"
+msgstr ""
+
+#. translators: %s: version.
+#: assets/src/admin/status/StatusPage.js:535
+#, js-format
+msgid "PHP %s"
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:541
+msgid "Token encryption (sodium) is available."
+msgstr ""
+
+#: assets/src/admin/status/StatusPage.js:545
+msgid "Token encryption (sodium) is missing. Ask your host to enable the sodium PHP extension."
+msgstr ""
+
+#: assets/src/admin/status/statusText.js:16
+msgid "Kobo did not accept the saved token. Enter a new token on the Connections page."
+msgstr ""
+
+#: assets/src/admin/status/statusText.js:21
+msgid "The saved token can no longer be read on this site. Enter the token again on the Connections page."
+msgstr ""
+
+#: assets/src/admin/status/statusText.js:26
+msgid "The Kobo server could not be reached. Check the server address and this site’s internet connection."
+msgstr ""
+
+#: assets/src/admin/status/statusText.js:31
+msgid "The Kobo server did not answer in time. The next run tries again."
+msgstr ""
+
+#: assets/src/admin/status/statusText.js:36
+msgid "Kobo asked this site to slow down. The next run waits as long as Kobo asked."
+msgstr ""
+
+#: assets/src/admin/status/statusText.js:41
+msgid "The Kobo server reported an error. The next run tries again."
+msgstr ""
+
+#: assets/src/admin/status/statusText.js:46
+msgid "Kobo no longer has this form, or the account cannot see it. Check the form in Kobo."
+msgstr ""
+
+#: assets/src/admin/status/statusText.js:51
+msgid "Kobo sent an answer this site could not read. The next run tries again."
+msgstr ""
+
+#: assets/src/admin/status/statusText.js:56
+msgid "Kobo refused the request for this form’s data."
+msgstr ""
+
+#: assets/src/admin/status/statusText.js:61
+msgid "The saved server address is not allowed (for example a private address). Check the connection."
+msgstr ""
+
+#: assets/src/admin/status/statusText.js:66
+msgid "The form’s connection was deleted."
+msgstr ""
+
+#: assets/src/admin/status/statusText.js:71
+msgid "The submissions could not be saved in this site’s database."
+msgstr ""
+
+#: assets/src/admin/status/statusText.js:76
+msgid "A sync stopped before it finished, for example because the server ended it. The next run continues."
+msgstr ""
+
+#: assets/src/admin/status/statusText.js:81
+msgid "Something unexpected went wrong during the sync. Turn on the debug log to see more."
+msgstr ""
+
+#. translators: %s: reason code.
+#: assets/src/admin/status/statusText.js:89
+#, js-format
+msgid "The sync failed (%s)."
+msgstr ""
+
+#: assets/src/blocks/count/edit.js:64
+msgid "Any"
+msgstr ""
+
+#: assets/src/blocks/count/edit.js:82
+msgid "Count only submissions with exactly this answer. Leave empty for any."
+msgstr ""
+
+#: assets/src/blocks/count/edit.js:122
+#: assets/src/blocks/shared/FieldChecklist.js:57
+msgid "The form’s fields could not be loaded."
+msgstr ""
+
+#: assets/src/blocks/count/edit.js:133
+msgid "This form shares no choice, number or date fields to filter on."
+msgstr ""
+
+#: assets/src/blocks/count/edit.js:165
+msgid "Before the number"
+msgstr ""
+
+#: assets/src/blocks/count/edit.js:175
+msgid "After the number"
+msgstr ""
+
+#: assets/src/blocks/count/edit.js:185
+msgid "Label"
+msgstr ""
+
+#: assets/src/blocks/count/edit.js:186
+msgid "Shown under the number, for example “households surveyed”."
+msgstr ""
+
+#: assets/src/blocks/count/edit.js:196
+msgid "Filters"
+msgstr ""
+
+#: assets/src/blocks/count/edit.js:211
+msgid "Submission Count"
+msgstr ""
+
+#: assets/src/blocks/count/edit.js:215
+msgid "Choose a published form to show how many submissions it has."
+msgstr ""
+
+#: assets/src/blocks/count/edit.js:222
+#: assets/src/blocks/form/edit.js:160
+#: assets/src/blocks/map/edit.js:179
+#: assets/src/blocks/table/edit.js:150
+msgid "The form chosen before is no longer published, so visitors see nothing here. Choose another form."
+msgstr ""
+
+#: assets/src/blocks/form/edit.js:69
+msgid "Size"
+msgstr ""
+
+#: assets/src/blocks/form/edit.js:76
+#: assets/src/blocks/map/edit.js:129
+msgid "Height in pixels"
+msgstr ""
+
+#: assets/src/blocks/form/edit.js:80
+msgid "Longer forms scroll inside the frame."
+msgstr ""
+
+#: assets/src/blocks/form/edit.js:101
+msgid "Width"
+msgstr ""
+
+#: assets/src/blocks/form/edit.js:102
+msgid "For example 100% or 640px."
+msgstr ""
+
+#: assets/src/blocks/form/edit.js:111
+msgid "Messages"
+msgstr ""
+
+#: assets/src/blocks/form/edit.js:117
+msgid "Loading text"
+msgstr ""
+
+#: assets/src/blocks/form/edit.js:129
+msgid "Message when the form is not available"
+msgstr ""
+
+#: assets/src/blocks/form/edit.js:152
+msgid "Kobo Form"
+msgstr ""
+
+#: assets/src/blocks/form/edit.js:153
+msgid "Choose a published form to embed on this page."
+msgstr ""
+
+#: assets/src/blocks/form/edit.js:183
+msgid "The form appears here on the published page."
+msgstr ""
+
+#. translators: 1: height in pixels, 2: width.
+#: assets/src/blocks/form/edit.js:191
+#, js-format
+msgid "Height: %1$d pixels. Width: %2$s. Visitors also get a link to open it in a new tab."
+msgstr ""
+
+#: assets/src/blocks/form/edit.js:201
+msgid "This form is not deployed in Kobo, so visitors see the “not available” message instead."
+msgstr ""
+
+#. translators: %s: question label.
+#: assets/src/blocks/map/edit.js:91
+#, js-format
+msgid "Location field: %s"
+msgstr ""
+
+#: assets/src/blocks/map/edit.js:101
+msgid "This form shares no location field, so the map stays empty. Share a location question under Qonnect, Forms."
+msgstr ""
+
+#: assets/src/blocks/map/edit.js:110
+msgid "Popup fields"
+msgstr ""
+
+#: assets/src/blocks/map/edit.js:122
+msgid "Map"
+msgstr ""
+
+#: assets/src/blocks/map/edit.js:150
+msgid "Link to a table (optional)"
+msgstr ""
+
+#: assets/src/blocks/map/edit.js:154
+msgid "Offers the same data as a table, for people who cannot use the map. For example #submissions, the HTML anchor of a Data Table block on this page."
+msgstr ""
+
+#: assets/src/blocks/map/edit.js:171
+msgid "Submissions Map"
+msgstr ""
+
+#: assets/src/blocks/map/edit.js:195
+msgid "The map is drawn on the published page. Here you see its text alternative."
+msgstr ""
+
+#: assets/src/blocks/shared/FieldChecklist.js:100
+msgid "This form shares no fields yet. Share fields under Qonnect, Forms, Choose fields."
+msgstr ""
+
+#: assets/src/blocks/shared/FieldChecklist.js:108
+msgid "Some chosen fields are no longer shared, so they are not shown."
+msgstr ""
+
+#: assets/src/blocks/shared/FormPicker.js:22
+msgid "The list of forms could not be loaded. Reload the editor and try again."
+msgstr ""
+
+#: assets/src/blocks/shared/FormPicker.js:32
+msgid "No form is published yet. An administrator can publish a form’s data under Qonnect, Forms, Choose fields."
+msgstr ""
+
+#: assets/src/blocks/shared/FormPicker.js:47
+msgid "Choose a form"
+msgstr ""
+
+#: assets/src/blocks/table/edit.js:69
+msgid "Columns"
+msgstr ""
+
+#: assets/src/blocks/table/edit.js:79
+msgid "Table"
+msgstr ""
+
+#: assets/src/blocks/table/edit.js:86
+msgid "Rows per page"
+msgstr ""
+
+#: assets/src/blocks/table/edit.js:103
+msgid "Let visitors search"
+msgstr ""
+
+#: assets/src/blocks/table/edit.js:114
+msgid "Let visitors sort by column"
+msgstr ""
+
+#: assets/src/blocks/table/edit.js:124
+msgid "Caption"
+msgstr ""
+
+#: assets/src/blocks/table/edit.js:125
+msgid "Describes the table for everyone, including screen reader users. The form’s name when empty."
+msgstr ""
+
+#: assets/src/blocks/table/edit.js:142
+msgid "Data Table"
+msgstr ""
+
+#: assets/src/blocks/table/edit.js:143
+msgid "Choose a published form, then the shared fields to show as columns."
+msgstr ""
+
+#: assets/src/blocks/count/block.json
+msgctxt "block title"
+msgid "Submission Count"
+msgstr ""
+
+#: assets/src/blocks/count/block.json
+msgctxt "block description"
+msgid "Show how many submissions a published form has, optionally filtered."
+msgstr ""
+
+#: assets/src/blocks/count/block.json
+#: assets/src/blocks/form/block.json
+#: assets/src/blocks/map/block.json
+#: assets/src/blocks/table/block.json
+msgctxt "block keyword"
+msgid "kobotoolbox"
+msgstr ""
+
+#: assets/src/blocks/count/block.json
+#: assets/src/blocks/form/block.json
+#: assets/src/blocks/map/block.json
+#: assets/src/blocks/table/block.json
+msgctxt "block keyword"
+msgid "survey"
+msgstr ""
+
+#: assets/src/blocks/count/block.json
+msgctxt "block keyword"
+msgid "number"
+msgstr ""
+
+#: assets/src/blocks/count/block.json
+msgctxt "block keyword"
+msgid "total"
+msgstr ""
+
+#: assets/src/blocks/form/block.json
+msgctxt "block title"
+msgid "Kobo Form"
+msgstr ""
+
+#: assets/src/blocks/form/block.json
+msgctxt "block description"
+msgid "Embed a published form so visitors can fill it in on this page."
+msgstr ""
+
+#: assets/src/blocks/form/block.json
+msgctxt "block keyword"
+msgid "questionnaire"
+msgstr ""
+
+#: assets/src/blocks/form/block.json
+msgctxt "block keyword"
+msgid "enketo"
+msgstr ""
+
+#: assets/src/blocks/map/block.json
+msgctxt "block title"
+msgid "Submissions Map"
+msgstr ""
+
+#: assets/src/blocks/map/block.json
+msgctxt "block description"
+msgid "Show where a published form's submissions were made, from its shared location field."
+msgstr ""
+
+#: assets/src/blocks/map/block.json
+msgctxt "block keyword"
+msgid "map"
+msgstr ""
+
+#: assets/src/blocks/map/block.json
+msgctxt "block keyword"
+msgid "location"
+msgstr ""
+
+#: assets/src/blocks/map/block.json
+msgctxt "block keyword"
+msgid "gps"
+msgstr ""
+
+#: assets/src/blocks/table/block.json
+msgctxt "block title"
+msgid "Data Table"
+msgstr ""
+
+#: assets/src/blocks/table/block.json
+msgctxt "block description"
+msgid "Show the shared fields of a published form's submissions as a table, with paging, sorting and search."
+msgstr ""
+
+#: assets/src/blocks/table/block.json
+msgctxt "block keyword"
+msgid "submissions"
+msgstr ""
+
+#: assets/src/blocks/table/block.json
+msgctxt "block keyword"
+msgid "records"
+msgstr ""

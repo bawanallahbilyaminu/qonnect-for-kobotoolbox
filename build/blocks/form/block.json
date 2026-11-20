@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "qonnect/form",
+  "version": "0.1.0",
+  "title": "Kobo Form",
+  "category": "embed",
+  "icon": "feedback",
+  "description": "Embed a published form so visitors can fill it in on this page.",
+  "keywords": [
+    "kobotoolbox",
+    "survey",
+    "questionnaire",
+    "enketo"
+  ],
+  "textdomain": "qonnect-for-kobotoolbox",
+  "attributes": {
+    "formId": {
+      "type": "number",
+      "default": 0
+    },
+    "height": {
+      "type": "number",
+      "default": 800
+    },
+    "width": {
+      "type": "string",
+      "default": "100%"
+    },
+    "loadingText": {
+      "type": "string",
+      "default": ""
+    },
+    "unavailableMessage": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "spacing": {
+      "margin": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css"
+}

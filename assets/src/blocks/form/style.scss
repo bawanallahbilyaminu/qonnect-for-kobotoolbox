@@ -1,0 +1,37 @@
+// Kobo Form block: a fixed-height frame with the iframe's own scrollbar
+// (FR-21). The loading text sits under the iframe and is covered once the
+// form paints, so no script is needed.
+@use "../shared/notice";
+
+.wp-block-qonnect-form {
+
+	.qonnect-form__frame {
+		position: relative;
+		width: 100%;
+		border: 1px solid rgba(0, 0, 0, 0.15);
+		border-radius: 4px;
+		overflow: hidden;
+	}
+
+	.qonnect-form__loading {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin: 0;
+		padding: 1em;
+		text-align: center;
+	}
+
+	.qonnect-form__iframe {
+		position: relative;
+		display: block;
+		width: 100%;
+		border: 0;
+	}
+
+	.qonnect-form__open {
+		margin-top: 0.5em;
+	}
+}

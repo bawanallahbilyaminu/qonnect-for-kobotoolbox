@@ -1,0 +1,72 @@
+[
+  {
+    "_id": 200001,
+    "_uuid": "6f0c2a1e-0000-4000-8000-000000200001",
+    "_submission_time": "2026-02-02T10:00:00",
+    "_validation_status": [],
+    "_status": "submitted_via_web",
+    "_geolocation": [null, null],
+    "_attachments": [],
+    "_submitted_by": null,
+    "_xform_id_string": "aGroupedFixture0000002",
+    "__version__": "vSynthGrouped000000002",
+    "formhub/uuid": "00000000000040008000000000000002",
+    "meta/instanceID": "uuid:6f0c2a1e-0000-4000-8000-000000200001",
+    "meta/rootUuid": "uuid:6f0c2a1e-0000-4000-8000-000000200001",
+    "start": "2026-02-02T09:50:00.000+00:00",
+    "household/head_name": "Synthetic Head One",
+    "household/size": "3",
+    "household/members": [
+      { "household/members/member_age": "41", "household/members/member_sex": "female" },
+      { "household/members/member_age": "12", "household/members/member_sex": "male" }
+    ],
+    "services": "water health",
+    "monthly_income": "120.5",
+    "total_people": "3"
+  },
+  {
+    "_id": 200002,
+    "_uuid": "6f0c2a1e-0000-4000-8000-000000200002",
+    "_submission_time": "2026-02-03T11:30:00",
+    "_validation_status": { "timestamp": 1770118200, "uid": "validation_status_approved", "by_whom": "synthetic_user", "label": "Approved" },
+    "_status": "submitted_via_web",
+    "_geolocation": [null, null],
+    "_attachments": [],
+    "_submitted_by": null,
+    "_xform_id_string": "aGroupedFixture0000002",
+    "__version__": "vSynthGrouped000000002",
+    "formhub/uuid": "00000000000040008000000000000002",
+    "meta/instanceID": "uuid:6f0c2a1e-0000-4000-8000-000000200002",
+    "meta/rootUuid": "uuid:6f0c2a1e-0000-4000-8000-000000200002",
+    "start": "2026-02-03T11:20:00.000+00:00",
+    "household/head_name": "Synthetic Head Two",
+    "household/size": "1",
+    "household/members": [
+      { "household/members/member_age": "67", "household/members/member_sex": "male" }
+    ],
+    "services": "school",
+    "monthly_income": "80",
+    "total_people": "1"
+  },
+  {
+    "_id": 200003,
+    "_uuid": "6f0c2a1e-0000-4000-8000-000000200003",
+    "_submission_time": "2026-02-04T08:15:00",
+    "_validation_status": { "timestamp": 1770192900, "uid": "validation_status_not_approved", "by_whom": "synthetic_user", "label": "Not Approved" },
+    "_status": "submitted_via_web",
+    "_geolocation": [null, null],
+    "_attachments": [],
+    "_submitted_by": null,
+    "_xform_id_string": "aGroupedFixture0000002",
+    "__version__": "vSynthGrouped000000002",
+    "formhub/uuid": "00000000000040008000000000000002",
+    "meta/instanceID": "uuid:6f0c2a1e-0000-4000-8000-000000200003",
+    "meta/rootUuid": "uuid:6f0c2a1e-0000-4000-8000-000000200003",
+    "start": "2026-02-04T08:05:00.000+00:00",
+    "household/head_name": "Synthetic Head Three",
+    "household/size": "0",
+    "services": "",
+    "monthly_income": "0",
+    "total_people": "0"
+  }
+]

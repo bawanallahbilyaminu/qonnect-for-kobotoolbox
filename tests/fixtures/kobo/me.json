@@ -1,0 +1,34 @@
+{
+  "username": "synthetic_user",
+  "first_name": "",
+  "last_name": "",
+  "email": "synthetic_user@example.org",
+  "is_superuser": false,
+  "server_time": "2026-11-09T12:00:00Z",
+  "date_joined": "2026-01-01T00:00:00Z",
+  "projects_url": "https://kc.mock-kobo.test/synthetic_user",
+  "gravatar": "https://www.gravatar.com/avatar/00000000000000000000000000000000?s=40",
+  "last_login": "2026-11-09T11:00:00.000000Z",
+  "extra_details": {
+    "name": "Synthetic User",
+    "sector": "Other",
+    "country": "Other",
+    "organization": "Synthetic Org",
+    "last_ui_language": "en",
+    "organization_type": "none",
+    "organization_website": "",
+    "newsletter_subscription": false,
+    "done_storage_limits_check": true,
+    "require_auth": true
+  },
+  "git_rev": false,
+  "social_accounts": [],
+  "validated_password": true,
+  "accepted_tos": true,
+  "organization": {
+    "url": "https://kf.mock-kobo.test/api/v2/organizations/orgSynthetic000000001/",
+    "name": "Synthetic Org",
+    "uid": "orgSynthetic000000001"
+  },
+  "extra_details__uid": "uSynthetic00000000001"
+}

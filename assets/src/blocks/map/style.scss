@@ -1,0 +1,33 @@
+// Submissions Map block: the map area (Leaflet's own styles come with the
+// front-end script as view.css) and its text alternative.
+@use "../shared/notice";
+
+.wp-block-qonnect-map {
+
+	.qonnect-map__canvas {
+		width: 100%;
+		min-height: 200px;
+		border: 1px solid rgba(0, 0, 0, 0.15);
+		border-radius: 4px;
+		background: #f0f0f0;
+	}
+
+	.qonnect-map__summary,
+	.qonnect-map__note,
+	.qonnect-map__table-link {
+		margin: 0.5em 0 0;
+		font-size: 0.875em;
+	}
+
+	.qonnect-map__popup {
+		margin: 0;
+
+		dt {
+			font-weight: 600;
+		}
+
+		dd {
+			margin: 0 0 0.25em;
+		}
+	}
+}

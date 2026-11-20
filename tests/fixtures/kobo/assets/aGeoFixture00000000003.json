@@ -1,0 +1,50 @@
+{
+  "uid": "aGeoFixture00000000003",
+  "name": "Water point audit (synthetic)",
+  "asset_type": "survey",
+  "owner__username": "synthetic_user",
+  "date_created": "2026-03-01T07:00:00.000000Z",
+  "date_modified": "2026-03-01T07:10:00.000000Z",
+  "version_id": "vSynthGeo0000000000003",
+  "deployed_version_id": "vSynthGeo0000000000003",
+  "deployment__active": true,
+  "has_deployment": true,
+  "deployment_status": "deployed",
+  "deployment__links": {
+    "url": "https://ee.mock-kobo.test/synth003",
+    "single_url": "https://ee.mock-kobo.test/single/synth003",
+    "single_once_url": "https://ee.mock-kobo.test/single/00000000000000000000000000000003",
+    "offline_url": "https://ee.mock-kobo.test/x/synth003",
+    "preview_url": "https://ee.mock-kobo.test/preview/synth003",
+    "iframe_url": "https://ee.mock-kobo.test/i/synth003",
+    "single_iframe_url": "https://ee.mock-kobo.test/single/i/synth003",
+    "single_once_iframe_url": "https://ee.mock-kobo.test/single/i/00000000000000000000000000000003"
+  },
+  "permissions": [
+    { "url": "https://kf.mock-kobo.test/api/v2/assets/aGeoFixture00000000003/permission-assignments/pSynth0030001/?format=json", "user": "https://kf.mock-kobo.test/api/v2/users/synthetic_user/?format=json", "permission": "https://kf.mock-kobo.test/api/v2/permissions/view_asset/?format=json", "label": "View form" },
+    { "url": "https://kf.mock-kobo.test/api/v2/assets/aGeoFixture00000000003/permission-assignments/pSynth0030002/?format=json", "user": "https://kf.mock-kobo.test/api/v2/users/synthetic_user/?format=json", "permission": "https://kf.mock-kobo.test/api/v2/permissions/change_asset/?format=json", "label": "Edit form" },
+    { "url": "https://kf.mock-kobo.test/api/v2/assets/aGeoFixture00000000003/permission-assignments/pSynth0030003/?format=json", "user": "https://kf.mock-kobo.test/api/v2/users/synthetic_user/?format=json", "permission": "https://kf.mock-kobo.test/api/v2/permissions/add_submissions/?format=json", "label": "Add submissions" },
+    { "url": "https://kf.mock-kobo.test/api/v2/assets/aGeoFixture00000000003/permission-assignments/pSynth0030004/?format=json", "user": "https://kf.mock-kobo.test/api/v2/users/synthetic_user/?format=json", "permission": "https://kf.mock-kobo.test/api/v2/permissions/view_submissions/?format=json", "label": "View submissions" },
+    { "url": "https://kf.mock-kobo.test/api/v2/assets/aGeoFixture00000000003/permission-assignments/pSynth0030005/?format=json", "user": "https://kf.mock-kobo.test/api/v2/users/AnonymousUser/?format=json", "permission": "https://kf.mock-kobo.test/api/v2/permissions/view_asset/?format=json", "label": "View form" }
+  ],
+  "content": {
+    "schema": "1",
+    "survey": [
+      { "$kuid": "w01", "$autoname": "site_name", "name": "site_name", "type": "text", "label": ["Site name"] },
+      { "$kuid": "w02", "$autoname": "location", "name": "location", "type": "geopoint", "label": ["Location"] },
+      { "$kuid": "w03", "$autoname": "photo", "name": "photo", "type": "image", "label": ["Photo of the water point"], "parameters": "max-pixels=1024" },
+      { "$kuid": "w04", "$autoname": "status", "name": "status", "type": "select_one", "select_from_list_name": "status", "label": ["Status"] },
+      { "$kuid": "w05", "$autoname": "caretaker_phone", "name": "caretaker_phone", "type": "text", "label": ["Caretaker contact"] },
+      { "$kuid": "w06", "$autoname": "visit_time", "name": "visit_time", "type": "dateTime", "label": ["Visit time"] },
+      { "$kuid": "w07", "$autoname": "route", "name": "route", "type": "geotrace", "label": ["Route walked"] }
+    ],
+    "choices": [
+      { "$kuid": "wc1", "list_name": "status", "name": "working", "label": ["Working"] },
+      { "$kuid": "wc2", "list_name": "status", "name": "broken", "label": ["Broken"] },
+      { "$kuid": "wc3", "list_name": "status", "name": "dry", "label": ["Dry"] }
+    ],
+    "settings": { "version": "2026030107", "id_string": "water_point_audit_synthetic" },
+    "translated": ["label"],
+    "translations": [null]
+  }
+}

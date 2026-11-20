@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "qonnect/map",
+	"version": "0.1.0",
+	"title": "Submissions Map",
+	"category": "widgets",
+	"icon": "location-alt",
+	"description": "Show where a published form's submissions were made, from its shared location field.",
+	"keywords": [ "kobotoolbox", "survey", "map", "location", "gps" ],
+	"textdomain": "qonnect-for-kobotoolbox",
+	"attributes": {
+		"formId": { "type": "number", "default": 0 },
+		"popupFields": { "type": "array", "default": [], "items": { "type": "string" } },
+		"height": { "type": "number", "default": 450 },
+		"tableUrl": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true }
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"viewStyle": "file:./view.css",
+	"style": "file:./style-index.css"
+}
