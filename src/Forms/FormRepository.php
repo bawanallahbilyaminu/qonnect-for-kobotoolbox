@@ -60,7 +60,7 @@ final class FormRepository {
 	public function save( int $connectionId, string $assetUid, string $xformIdString, string $name, ?string $enketoUrl, array $schema, ?string $schemaVersion ): array {
 		$json = wp_json_encode( $schema );
 		if ( ! is_string( $json ) ) {
-			throw new FormNotSaved( 'The form definition could not be encoded.' );
+			throw new FormNotSaved( esc_html( 'The form definition could not be encoded.' ) );
 		}
 		$now      = gmdate( 'Y-m-d H:i:s' );
 		$existing = $this->findByAsset( $connectionId, $assetUid );
@@ -78,7 +78,7 @@ final class FormRepository {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom table owned by this repository.
 			$updated = $wpdb->update( $this->table, $columns, [ 'id' => $existing->id() ], array_fill( 0, count( $columns ), '%s' ), [ '%d' ] );
 			if ( false === $updated ) {
-				throw new FormNotSaved( 'The form could not be updated.' );
+				throw new FormNotSaved( esc_html( 'The form could not be updated.' ) );
 			}
 			return [ $this->find( $existing->id() ) ?? $existing, false ];
 		}
@@ -93,11 +93,11 @@ final class FormRepository {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- custom table owned by this repository.
 		$written = $wpdb->insert( $this->table, $row, array_merge( [ '%d' ], array_fill( 0, count( $row ) - 1, '%s' ) ) );
 		if ( false === $written || (int) $wpdb->insert_id < 1 ) {
-			throw new FormNotSaved( 'The form could not be saved.' );
+			throw new FormNotSaved( esc_html( 'The form could not be saved.' ) );
 		}
 		$form = $this->find( (int) $wpdb->insert_id );
 		if ( null === $form ) {
-			throw new FormNotSaved( 'The form could not be read back.' );
+			throw new FormNotSaved( esc_html( 'The form could not be read back.' ) );
 		}
 		return [ $form, true ];
 	}
@@ -161,7 +161,7 @@ final class FormRepository {
 		}
 		$json = wp_json_encode( array_merge( $form->settings(), $settings ) );
 		if ( ! is_string( $json ) ) {
-			throw new FormNotSaved( 'The form settings could not be encoded.' );
+			throw new FormNotSaved( esc_html( 'The form settings could not be encoded.' ) );
 		}
 		$wpdb = $this->wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom table owned by this repository.
@@ -176,7 +176,7 @@ final class FormRepository {
 			[ '%d' ]
 		);
 		if ( false === $ok ) {
-			throw new FormNotSaved( 'The form settings could not be saved.' );
+			throw new FormNotSaved( esc_html( 'The form settings could not be saved.' ) );
 		}
 		return $this->find( $id );
 	}
@@ -211,7 +211,7 @@ final class FormRepository {
 			[ '%d' ]
 		);
 		if ( false === $ok ) {
-			throw new FormNotSaved( 'The form could not be published or unpublished.' );
+			throw new FormNotSaved( esc_html( 'The form could not be published or unpublished.' ) );
 		}
 		return $this->find( $id );
 	}
@@ -306,7 +306,7 @@ final class FormRepository {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom table owned by this repository.
 		$count = $wpdb->delete( $this->table, [ 'connection_id' => $connectionId ], [ '%d' ] );
 		if ( false === $count ) {
-			throw new FormNotSaved( 'The forms could not be deleted.' );
+			throw new FormNotSaved( esc_html( 'The forms could not be deleted.' ) );
 		}
 		return (int) $count;
 	}

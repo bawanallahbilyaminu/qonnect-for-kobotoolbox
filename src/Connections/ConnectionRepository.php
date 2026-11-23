@@ -90,7 +90,7 @@ final class ConnectionRepository implements TokenSource {
 			[ '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' ]
 		);
 		if ( false === $written || (int) $wpdb->insert_id < 1 ) {
-			throw new ConnectionNotSaved( 'The connection could not be saved.' );
+			throw new ConnectionNotSaved( esc_html( 'The connection could not be saved.' ) );
 		}
 		return new Connection( (int) $wpdb->insert_id, $name, $serverUrl, $cipher, $koboUsername, Connection::STATUS_ACTIVE, $now, $now, null === $koboUsername ? null : $now );
 	}
@@ -295,7 +295,7 @@ final class ConnectionRepository implements TokenSource {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom table owned by this repository.
 		$updated = $wpdb->update( $this->table, $columns, [ 'id' => $id ], array_fill( 0, count( $columns ), '%s' ), [ '%d' ] );
 		if ( false === $updated ) {
-			throw new ConnectionNotSaved( 'The connection could not be updated.' );
+			throw new ConnectionNotSaved( esc_html( 'The connection could not be updated.' ) );
 		}
 	}
 

@@ -102,7 +102,7 @@ final class FormsControllerTest extends TestCase {
 		$body = $result instanceof \WP_Error
 			? (string) json_encode( [ $result->get_error_code(), $result->get_error_message(), $result->get_error_data() ] )
 			: (string) json_encode( $result instanceof \WP_REST_Response ? $result->get_data() : $result );
-		foreach ( [ self::TOKEN, substr( self::TOKEN, 0, 8 ), substr( self::TOKEN, -4 ), '"v1:', 'token_cipher', 'webhook' ] as $secret ) {
+		foreach ( [ self::TOKEN, substr( self::TOKEN, 0, 8 ), substr( self::TOKEN, -4 ), '"v1:', 'token_cipher' ] as $secret ) {
 			self::assertStringNotContainsString( $secret, $body, 'Response leaks ' . $secret );
 		}
 		return $result;

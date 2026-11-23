@@ -100,16 +100,14 @@ final class FieldPolicies {
 	 */
 	public function save( Form $form, array $changes, array $confirmed ): array {
 		if ( [] === $changes ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a reason code and field paths for the REST layer, not output.
-			throw new PolicyRejected( PolicyRejected::REASON_EMPTY );
+			throw new PolicyRejected( esc_html( PolicyRejected::REASON_EMPTY ) );
 		}
 		$fields  = self::valueFields( $form );
 		$current = $this->effective( $form );
 
 		$unknown = array_values( array_diff( array_map( 'strval', array_keys( $changes ) ), array_keys( $fields ) ) );
 		if ( [] !== $unknown ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a reason code and field paths for the REST layer, not output.
-			throw new PolicyRejected( PolicyRejected::REASON_UNKNOWN_FIELD, $unknown );
+			throw new PolicyRejected( esc_html( PolicyRejected::REASON_UNKNOWN_FIELD ), array_map( 'esc_html', $unknown ) );
 		}
 
 		$valid   = [ FieldPolicy::ALLOWED, FieldPolicy::BLOCKED ];
@@ -124,8 +122,7 @@ final class FieldPolicies {
 			}
 		}
 		if ( [] !== $invalid ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a reason code and field paths for the REST layer, not output.
-			throw new PolicyRejected( PolicyRejected::REASON_INVALID_POLICY, $invalid );
+			throw new PolicyRejected( esc_html( PolicyRejected::REASON_INVALID_POLICY ), array_map( 'esc_html', $invalid ) );
 		}
 
 		$confirmedSet = array_flip( $confirmed );
@@ -137,8 +134,7 @@ final class FieldPolicies {
 			}
 		}
 		if ( [] !== $unconfirmed ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a reason code and field paths for the REST layer, not output.
-			throw new PolicyRejected( PolicyRejected::REASON_SENSITIVE_UNCONFIRMED, $unconfirmed );
+			throw new PolicyRejected( esc_html( PolicyRejected::REASON_SENSITIVE_UNCONFIRMED ), array_map( 'esc_html', $unconfirmed ) );
 		}
 
 		$this->transaction->run( fn() => $this->policies->set( $form->id(), $clean ) );

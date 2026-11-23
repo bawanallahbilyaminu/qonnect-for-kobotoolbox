@@ -175,7 +175,8 @@ final class Reconciler {
 				try {
 					$page = $client->getData( $form->assetUid(), [ '_id' => [ '$gt' => $after ] ], 0, $this->pageSize, [ '_id', '_submission_time' ], [ '_id' => 1 ] );
 				} catch ( KoboException $e ) {
-					throw $this->kobo->failure( $e, $connection, $result );
+					$failure = $this->kobo->failure( $e, $connection, $result );
+					throw $failure;
 				}
 				$remote = [];
 				foreach ( $page->results() as $submission ) {
@@ -214,8 +215,8 @@ final class Reconciler {
 				$counts['complete'] = true;
 			}
 		} catch ( SubmissionNotSaved | FormNotSaved $e ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a reason code and the run result for the sync runner, never output.
-			throw new SyncFailed( SyncFailed::REASON_STORAGE, 'Submissions deleted in Kobo could not be removed.', $result, null, null, $e );
+			$failure = new SyncFailed( esc_html( SyncFailed::REASON_STORAGE ), esc_html( 'Submissions deleted in Kobo could not be removed.' ), $result, null, null, $e );
+			throw $failure;
 		} catch ( SyncFailed $e ) {
 			$this->log->log( 'warning', 'sync', sprintf( 'Form %d sweep stopped (%s) after id %d; it resumes there.', $form->id(), $e->reason(), $after ), $form->id() );
 			throw $e;

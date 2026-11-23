@@ -102,7 +102,7 @@ final class FieldPolicyRepository {
 				);
 			}
 			if ( false === $ok ) {
-				throw new FormNotSaved( 'A field policy could not be saved.' );
+				throw new FormNotSaved( esc_html( 'A field policy could not be saved.' ) );
 			}
 		}
 	}
@@ -173,7 +173,7 @@ final class FieldPolicyRepository {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom table owned by this repository.
 			$count = $wpdb->delete( $this->table, [ 'form_id' => (int) $formId ], [ '%d' ] );
 			if ( false === $count ) {
-				throw new FormNotSaved( 'Field policies could not be deleted.' );
+				throw new FormNotSaved( esc_html( 'Field policies could not be deleted.' ) );
 			}
 			$deleted += (int) $count;
 		}
@@ -229,7 +229,7 @@ final class FieldPolicyRepository {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom table owned by this repository.
 		$ok = $wpdb->update( $this->table, $columns, [ 'id' => $id ], array_fill( 0, count( $columns ), '%s' ), [ '%d' ] );
 		if ( false === $ok ) {
-			throw new FormNotSaved( 'A field policy could not be updated.' );
+			throw new FormNotSaved( esc_html( 'A field policy could not be updated.' ) );
 		}
 	}
 }

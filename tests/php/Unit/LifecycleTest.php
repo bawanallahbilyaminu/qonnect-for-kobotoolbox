@@ -51,7 +51,6 @@ final class LifecycleTest extends TestCase {
 				return 1;
 			}
 		);
-		// Schema 8 migration checks: no field_policies table yet, no mask_mode column.
 		$this->wpdb->shouldReceive( 'get_var' )->andReturn( null );
 		$GLOBALS['wpdb'] = $this->wpdb;
 

@@ -75,15 +75,15 @@ final class FormClient {
 	public function open( Form $form, PullResult $result ): array {
 		$connection = $this->connections->find( $form->connectionId() );
 		if ( null === $connection ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a reason code and the run result for the sync runner, never output.
-			throw new SyncFailed( SyncFailed::REASON_NO_CONNECTION, 'The form has no connection.', $result );
+			$failure = new SyncFailed( esc_html( SyncFailed::REASON_NO_CONNECTION ), esc_html( 'The form has no connection.' ), $result );
+			throw $failure;
 		}
 		try {
 			$this->urls->check( $connection->serverUrl() );
 			return [ $connection, $this->clients->make( $connection, $this->connections ) ];
 		} catch ( BlockedServerUrl | \InvalidArgumentException $e ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a reason code and the run result for the sync runner, never output.
-			throw new SyncFailed( SyncFailed::REASON_BLOCKED_URL, 'The saved server address is not allowed or not valid.', $result, null, null, $e );
+			$failure = new SyncFailed( esc_html( SyncFailed::REASON_BLOCKED_URL ), esc_html( 'The saved server address is not allowed or not valid.' ), $result, null, null, $e );
+			throw $failure;
 		}
 	}
 

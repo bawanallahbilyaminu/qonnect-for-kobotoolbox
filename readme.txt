@@ -49,6 +49,8 @@ Pages never call KoboToolbox when a visitor opens them. The blocks read the copy
 
 == Installation ==
 
+The plugin needs MySQL 5.7.8 or later, or MariaDB 10.2.3 or later. SQLite, which WordPress Playground uses, is not supported.
+
 1. In WordPress, go to Plugins, Add New, search for "Qonnect for KoboToolbox", then install and activate it. You can also upload the zip under Plugins, Add New, Upload Plugin.
 2. Go to **Qonnect, Connections** and add a connection: a name, your KoboToolbox server address (for example `https://kf.kobotoolbox.org` or `https://eu.kobotoolbox.org`) and your API token. The plugin checks the token before saving it.
 3. Go to **Qonnect, Forms**, import a form, and open **Choose fields** to share the questions you want to show.

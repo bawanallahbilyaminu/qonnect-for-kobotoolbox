@@ -4,6 +4,10 @@ The source code of [Qonnect for KoboToolbox](https://qonnect.halalnumeriq.com.ng
 
 This repository holds exactly the files of the plugin as it is published, plus the tools to build and test it. `readme.txt` is the plugin's description, FAQ and changelog.
 
+## Requirements
+
+The plugin needs MySQL 5.7.8 or later, or MariaDB 10.2.3 or later. SQLite, which WordPress Playground uses, is not supported.
+
 ## Layout
 
 - `qonnect-for-kobotoolbox.php`, `uninstall.php` and `src/`: the PHP code (namespace `Qonnect\Kobo`, PSR-4 under `src/`). It is not compiled.

@@ -165,67 +165,11 @@ final class Schema {
 	 * Creates or updates all tables and records the schema version.
 	 */
 	public function install(): void {
-		$this->beforeDelta();
 		if ( ! function_exists( 'dbDelta' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		}
 		dbDelta( array_values( $this->createStatements() ) );
-		$this->afterDelta();
 		update_option( self::VERSION_OPTION, self::VERSION );
-	}
-
-	/**
-	 * Schema 8: field policies are allowed or blocked only. Any other value
-	 * (an early development schema allowed a third one; none should exist)
-	 * becomes blocked before dbDelta narrows the enum, so nothing is shared
-	 * by accident.
-	 */
-	private function beforeDelta(): void {
-		$table = $this->table( 'field_policies' );
-		if ( ! $this->tableExists( $table ) ) {
-			return;
-		}
-		$wpdb = $this->wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- a one-off schema migration of our own table.
-		$wpdb->query( $wpdb->prepare( 'UPDATE %i SET policy = %s WHERE policy NOT IN (%s, %s)', $table, 'blocked', 'blocked', 'allowed' ) );
-	}
-
-	/**
-	 * Columns that early development schemas created and the plugin does not
-	 * use, by table (dbDelta never drops columns): dropped by schemas 8 and 9.
-	 */
-	public const RETIRED_COLUMNS = [
-		'field_policies' => [ 'mask_mode' ],
-		'connections'    => [ 'webhook_secret' ],
-	];
-
-	/**
-	 * Drops the retired columns that are still there.
-	 */
-	private function afterDelta(): void {
-		$wpdb = $this->wpdb;
-		foreach ( self::RETIRED_COLUMNS as $name => $columns ) {
-			$table = $this->table( $name );
-			foreach ( $columns as $column ) {
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- reads our own table's columns.
-				$found = $wpdb->get_var( $wpdb->prepare( 'SHOW COLUMNS FROM %i LIKE %s', $table, $column ) );
-				if ( null !== $found ) {
-					// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- removes a retired column of our own table.
-					$wpdb->query( $wpdb->prepare( 'ALTER TABLE %i DROP COLUMN %i', $table, $column ) );
-				}
-			}
-		}
-	}
-
-	/**
-	 * Whether a table exists.
-	 *
-	 * @param string $table Full table name.
-	 */
-	private function tableExists( string $table ): bool {
-		$wpdb = $this->wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- checks for our own table.
-		return $table === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) );
 	}
 
 	/**

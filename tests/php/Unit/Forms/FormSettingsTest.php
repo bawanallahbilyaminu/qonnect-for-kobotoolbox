@@ -110,7 +110,7 @@ final class FormSettingsTest extends TestCase {
 			'enketo_url'      => null,
 			'schema_json'     => '{}',
 			'schema_version'  => null,
-			'settings_json'   => '{"prefill":[],"date_format":"site"}',
+			'settings_json'   => '{"aggregate_only":true,"date_format":"site"}',
 			'created_at'      => '2026-11-10 10:00:00',
 			'updated_at'      => '2026-11-10 10:00:00',
 		];
@@ -121,8 +121,8 @@ final class FormSettingsTest extends TestCase {
 		self::assertNotNull( $form );
 		self::assertSame(
 			[
-				'prefill'     => [],
-				'date_format' => 'Y-m-d',
+				'aggregate_only' => true,
+				'date_format'    => 'Y-m-d',
 			],
 			$form->settings()
 		);

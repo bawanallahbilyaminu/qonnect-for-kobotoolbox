@@ -143,7 +143,7 @@ final class Asset {
 	 */
 	public static function fromArray( array $data ): self {
 		if ( ! isset( $data['uid'] ) || ! is_string( $data['uid'] ) || '' === $data['uid'] ) {
-			throw new InvalidResponseException( 'Asset without uid in Kobo response.' );
+			throw new InvalidResponseException( esc_html( 'Asset without uid in Kobo response.' ) );
 		}
 
 		$links = [];

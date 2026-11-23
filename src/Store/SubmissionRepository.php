@@ -184,7 +184,7 @@ final class SubmissionRepository implements SubmissionReader {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- the plugin's own table, no WordPress API.
 		$ok = $wpdb->insert( $this->table, [ 'form_id' => $formId ] + $this->columns( $record, $syncedAt ) );
 		if ( false === $ok ) {
-			throw new SubmissionNotSaved( 'A submission could not be saved.' );
+			throw new SubmissionNotSaved( esc_html( 'A submission could not be saved.' ) );
 		}
 		$id = (int) $wpdb->insert_id;
 		$this->replaceValues( $id, $formId, $record->values() );
@@ -205,7 +205,7 @@ final class SubmissionRepository implements SubmissionReader {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own table, no WordPress API.
 		$ok = $wpdb->update( $this->table, $this->columns( $record, $syncedAt ), [ 'id' => $id ], null, [ '%d' ] );
 		if ( false === $ok ) {
-			throw new SubmissionNotSaved( 'A submission could not be updated.' );
+			throw new SubmissionNotSaved( esc_html( 'A submission could not be updated.' ) );
 		}
 		$this->replaceValues( $id, $formId, $record->values() );
 	}
@@ -369,7 +369,7 @@ final class SubmissionRepository implements SubmissionReader {
 	 */
 	private function matchParams( int $formId, DataQuery $query, bool $withSearch ): array {
 		if ( count( $query->filters ) > self::FILTER_SLOTS ) {
-			throw new \LengthException( 'Too many filters.' );
+			throw new \LengthException( esc_html( 'Too many filters.' ) );
 		}
 		$search = $withSearch && null !== $query->search && '' !== $query->search;
 		$params = [
@@ -505,7 +505,7 @@ final class SubmissionRepository implements SubmissionReader {
 						$id = (int) $row['id'];
 						// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own tables, no WordPress API.
 						if ( false === $wpdb->delete( $this->values, [ 'submission_id' => $id ], [ '%d' ] ) || false === $wpdb->delete( $this->table, [ 'id' => $id ], [ '%d' ] ) ) {
-							throw new SubmissionNotSaved( 'A submission deleted in Kobo could not be removed.' );
+							throw new SubmissionNotSaved( esc_html( 'A submission deleted in Kobo could not be removed.' ) );
 						}
 						++$count;
 					}
@@ -537,7 +537,7 @@ final class SubmissionRepository implements SubmissionReader {
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own tables, no WordPress API.
 				$count = $wpdb->delete( $table, [ 'form_id' => (int) $formId ], [ '%d' ] );
 				if ( false === $count ) {
-					throw new SubmissionNotSaved( 'Synced submissions could not be deleted.' );
+					throw new SubmissionNotSaved( esc_html( 'Synced submissions could not be deleted.' ) );
 				}
 				$deleted[ $key ] += (int) $count;
 			}
@@ -585,7 +585,7 @@ final class SubmissionRepository implements SubmissionReader {
 			[ '%d' ]
 		);
 		if ( false === $ok ) {
-			throw new SubmissionNotSaved( 'A submission could not be purged.' );
+			throw new SubmissionNotSaved( esc_html( 'A submission could not be purged.' ) );
 		}
 		return true;
 	}
@@ -602,7 +602,7 @@ final class SubmissionRepository implements SubmissionReader {
 		$wpdb = $this->wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own table, no WordPress API.
 		if ( false === $wpdb->delete( $this->values, [ 'submission_id' => $submissionId ], [ '%d' ] ) ) {
-			throw new SubmissionNotSaved( 'Indexed values could not be replaced.' );
+			throw new SubmissionNotSaved( esc_html( 'Indexed values could not be replaced.' ) );
 		}
 		foreach ( $values as $path => $value ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- the plugin's own table, no WordPress API.
@@ -617,7 +617,7 @@ final class SubmissionRepository implements SubmissionReader {
 				]
 			);
 			if ( false === $ok ) {
-				throw new SubmissionNotSaved( 'Indexed values could not be saved.' );
+				throw new SubmissionNotSaved( esc_html( 'Indexed values could not be saved.' ) );
 			}
 		}
 	}
@@ -749,7 +749,7 @@ final class SubmissionRepository implements SubmissionReader {
 	private static function encode( array $data ): string {
 		$json = wp_json_encode( [] === $data ? new \stdClass() : $data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
 		if ( ! is_string( $json ) ) {
-			throw new SubmissionNotSaved( 'A submission could not be encoded.' );
+			throw new SubmissionNotSaved( esc_html( 'A submission could not be encoded.' ) );
 		}
 		return $json;
 	}

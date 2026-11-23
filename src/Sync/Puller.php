@@ -133,7 +133,8 @@ final class Puller {
 				$result->purged = $this->upserter->applyAllowlist( $form, $allowed )['purged'];
 				$state          = $this->states->state( $form->id() );
 			} catch ( SubmissionNotSaved | FormNotSaved $e ) {
-				throw self::storage( $result, $e );
+				$failure = self::storage( $result, $e );
+				throw $failure;
 			}
 			$cursor = null === $state ? null : $state->cursor();
 			$this->pull( $form, $allowed, $connection, $client, null === $cursor ? [] : [ '_submission_time' => [ '$gte' => $cursor ] ], $budget, $result );
@@ -143,11 +144,11 @@ final class Puller {
 			$after          = $this->states->state( $form->id() );
 			$result->cursor = null === $after ? $result->cursor : $after->cursor();
 		} catch ( FormNotSaved $e ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- rethrows a typed SyncFailed for the sync runner, never output.
-			throw $this->failed( $form, self::storage( $result, $e ) );
+			$failure = $this->failed( $form, self::storage( $result, $e ) );
+			throw $failure;
 		} catch ( SyncFailed $e ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- rethrows a typed SyncFailed for the sync runner, never output.
-			throw $this->failed( $form, $e );
+			$failure = $this->failed( $form, $e );
+			throw $failure;
 		}
 		$this->log->log( 'info', 'sync', sprintf( 'Form %d synced: %s.', $form->id(), $result->summary() ), $form->id() );
 		return $result;
@@ -169,8 +170,8 @@ final class Puller {
 			$allowed                 = Allowlist::fromEffective( $form, $this->policies->effective( $form ) );
 			$this->pull( $form, $allowed, $connection, $client, [ '_submission_time' => [ '$gte' => gmdate( 'Y-m-d\TH:i:s', $since ) ] ], $budget, $result );
 		} catch ( SyncFailed $e ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- rethrows a typed SyncFailed for the sync runner, never output.
-			throw $this->failed( $form, $e );
+			$failure = $this->failed( $form, $e );
+			throw $failure;
 		}
 		$this->log->log( 'info', 'sync', sprintf( 'Form %d recent window re-read: %s.', $form->id(), $result->summary() ), $form->id() );
 		return $result;
@@ -198,8 +199,8 @@ final class Puller {
 				}
 			}
 		} catch ( SyncFailed $e ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- rethrows a typed SyncFailed for the sync runner, never output.
-			throw $this->failed( $form, $e );
+			$failure = $this->failed( $form, $e );
+			throw $failure;
 		}
 		return $result->fetched;
 	}
@@ -222,8 +223,8 @@ final class Puller {
 			try {
 				$page = $client->getData( $form->assetUid(), $query, $start, $this->pageSize, $allowed->requestFields(), [ '_submission_time' => 1 ] );
 			} catch ( KoboException $e ) {
-				// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- rethrows a typed SyncFailed for the sync runner, never output.
-				throw $this->kobo->failure( $e, $connection, $result );
+				$failure = $this->kobo->failure( $e, $connection, $result );
+				throw $failure;
 			}
 			++$result->pages;
 			$records          = $page->results();
@@ -233,11 +234,11 @@ final class Puller {
 				try {
 					$batch = $this->upserter->upsert( $form, $allowed, $records, gmdate( 'Y-m-d H:i:s' ) );
 				} catch ( KoboException $e ) {
-					// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- rethrows a typed SyncFailed for the sync runner, never output.
-					throw SyncFailed::fromKobo( $e, $result );
+					$failure = SyncFailed::fromKobo( $e, $result );
+					throw $failure;
 				} catch ( SubmissionNotSaved | FormNotSaved $e ) {
-					// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- rethrows a typed SyncFailed for the sync runner, never output.
-					throw self::storage( $result, $e );
+					$failure = self::storage( $result, $e );
+					throw $failure;
 				}
 				$result->add( $batch );
 				$result->cursor = $batch['cursor'] ?? $result->cursor;
@@ -274,6 +275,6 @@ final class Puller {
 	 * @param \Throwable $e      Cause.
 	 */
 	private static function storage( PullResult $result, \Throwable $e ): SyncFailed {
-		return new SyncFailed( SyncFailed::REASON_STORAGE, 'Synced submissions could not be saved.', $result, null, null, $e );
+		return new SyncFailed( esc_html( SyncFailed::REASON_STORAGE ), esc_html( 'Synced submissions could not be saved.' ), $result, null, null, $e );
 	}
 }

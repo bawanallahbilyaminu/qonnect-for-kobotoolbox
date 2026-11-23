@@ -135,7 +135,7 @@ final class Watchdog {
 
 			$state = $this->states->state( $id );
 			if ( null !== $state && null !== $state->lockUntil() && $state->lockUntil() < $now && $this->states->clearExpiredLock( $id, $now ) ) {
-				$this->runner->recordFailure( $form, new SyncFailed( SyncFailed::REASON_INTERRUPTED, 'The last sync run stopped before it finished.', new PullResult() ) );
+				$this->runner->recordFailure( $form, new SyncFailed( esc_html( SyncFailed::REASON_INTERRUPTED ), esc_html( 'The last sync run stopped before it finished.' ), new PullResult() ) );
 				++$counts['interrupted'];
 			}
 		}

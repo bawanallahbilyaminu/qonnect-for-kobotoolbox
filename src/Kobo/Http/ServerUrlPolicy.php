@@ -129,22 +129,18 @@ final class ServerUrlPolicy {
 	public function check( string $url ): string {
 		$url = trim( $url );
 		if ( '' === $url || strlen( $url ) > self::MAX_LENGTH ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a reason code for the REST layer, which shows its own escaped message.
-			throw new BlockedServerUrl( BlockedServerUrl::REASON_INVALID, 'The server address is empty or too long.' );
+			throw new BlockedServerUrl( esc_html( BlockedServerUrl::REASON_INVALID ), esc_html( 'The server address is empty or too long.' ) );
 		}
 		$parts = wp_parse_url( $url );
 		if ( ! is_array( $parts ) || ! isset( $parts['scheme'], $parts['host'] ) ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a reason code for the REST layer, which shows its own escaped message.
-			throw new BlockedServerUrl( BlockedServerUrl::REASON_INVALID, 'The server address is not a valid URL.' );
+			throw new BlockedServerUrl( esc_html( BlockedServerUrl::REASON_INVALID ), esc_html( 'The server address is not a valid URL.' ) );
 		}
 		if ( isset( $parts['user'] ) || isset( $parts['pass'] ) || isset( $parts['query'] ) || isset( $parts['fragment'] ) ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a reason code for the REST layer, which shows its own escaped message.
-			throw new BlockedServerUrl( BlockedServerUrl::REASON_INVALID, 'The server address must not contain a user name, password, query or fragment.' );
+			throw new BlockedServerUrl( esc_html( BlockedServerUrl::REASON_INVALID ), esc_html( 'The server address must not contain a user name, password, query or fragment.' ) );
 		}
 		$scheme = strtolower( (string) $parts['scheme'] );
 		if ( 'https' !== $scheme && 'http' !== $scheme ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a reason code for the REST layer, which shows its own escaped message.
-			throw new BlockedServerUrl( BlockedServerUrl::REASON_INVALID, 'The server address must start with https://.' );
+			throw new BlockedServerUrl( esc_html( BlockedServerUrl::REASON_INVALID ), esc_html( 'The server address must start with https://.' ) );
 		}
 
 		$host    = rtrim( strtolower( (string) $parts['host'] ), '.' );
@@ -154,16 +150,13 @@ final class ServerUrlPolicy {
 
 		$private = $this->isPrivateHost( $host, $literal );
 		if ( $private && ! $this->allowPrivate ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a reason code for the REST layer, which shows its own escaped message.
-			throw new BlockedServerUrl( BlockedServerUrl::REASON_PRIVATE, 'This server address points to a local or private network, which is not allowed. Self-hosted servers on a private network need QONNECT_ALLOW_PRIVATE_SERVERS in wp-config.php.' );
+			throw new BlockedServerUrl( esc_html( BlockedServerUrl::REASON_PRIVATE ), esc_html( 'This server address points to a local or private network, which is not allowed. Self-hosted servers on a private network need QONNECT_ALLOW_PRIVATE_SERVERS in wp-config.php.' ) );
 		}
 		if ( 'https' !== $scheme && ! $private ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a reason code for the REST layer, which shows its own escaped message.
-			throw new BlockedServerUrl( BlockedServerUrl::REASON_INSECURE, 'The server address must use https://.' );
+			throw new BlockedServerUrl( esc_html( BlockedServerUrl::REASON_INSECURE ), esc_html( 'The server address must use https://.' ) );
 		}
 		if ( ! $private && null !== $port && 443 !== $port ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a reason code for the REST layer, which shows its own escaped message.
-			throw new BlockedServerUrl( BlockedServerUrl::REASON_PORT, 'Public servers must use the standard https port.' );
+			throw new BlockedServerUrl( esc_html( BlockedServerUrl::REASON_PORT ), esc_html( 'Public servers must use the standard https port.' ) );
 		}
 
 		$canonicalHost = false !== filter_var( $literal, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ? '[' . $literal . ']' : $host;
@@ -189,8 +182,7 @@ final class ServerUrlPolicy {
 		}
 		$ips = $this->resolver->resolve( $host );
 		if ( [] === $ips ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a reason code for the REST layer, which shows its own escaped message.
-			throw new BlockedServerUrl( BlockedServerUrl::REASON_UNRESOLVABLE, 'The server name could not be found. Check the address.' );
+			throw new BlockedServerUrl( esc_html( BlockedServerUrl::REASON_UNRESOLVABLE ), esc_html( 'The server name could not be found. Check the address.' ) );
 		}
 		foreach ( $ips as $ip ) {
 			if ( ! self::isPublicIp( $ip ) ) {
@@ -246,7 +238,7 @@ final class ServerUrlPolicy {
 		if ( 0 === $rest ) {
 			return true;
 		}
-		$mask = ( 0xFF << ( 8 - $rest ) ) & 0xFF;
-		return ( ord( $packed[ $bytes ] ) & $mask ) === ( ord( $range[ $bytes ] ) & $mask );
+		$bits = ( 0xFF << ( 8 - $rest ) ) & 0xFF;
+		return ( ord( $packed[ $bytes ] ) & $bits ) === ( ord( $range[ $bytes ] ) & $bits );
 	}
 }

@@ -125,33 +125,33 @@ final class SyncFailed extends \RuntimeException {
 	 */
 	public static function fromKobo( KoboException $e, PullResult $partial ): self {
 		if ( $e instanceof TokenUnreadableException ) {
-			return new self( self::REASON_TOKEN_UNREADABLE, 'The saved Kobo token cannot be read; it must be re-entered.', $partial, null, null, $e );
+			return new self( esc_html( self::REASON_TOKEN_UNREADABLE ), esc_html( 'The saved Kobo token cannot be read; it must be re-entered.' ), $partial, null, null, $e );
 		}
 		if ( $e instanceof AuthException ) {
-			return new self( self::REASON_AUTH, 'Kobo rejected the token; it must be re-entered.', $partial, self::status( $e ), null, $e );
+			return new self( esc_html( self::REASON_AUTH ), esc_html( 'Kobo rejected the token; it must be re-entered.' ), $partial, self::status( $e ), null, $e );
 		}
 		if ( $e instanceof RateLimitException ) {
-			return new self( self::REASON_RATE_LIMITED, 'Kobo asked us to slow down.', $partial, 429, $e->retryAfter(), $e );
+			return new self( esc_html( self::REASON_RATE_LIMITED ), esc_html( 'Kobo asked us to slow down.' ), $partial, 429, $e->retryAfter(), $e );
 		}
 		if ( $e instanceof NotFoundException ) {
-			return new self( self::REASON_NOT_FOUND, 'The form was not found in Kobo.', $partial, 404, null, $e );
+			return new self( esc_html( self::REASON_NOT_FOUND ), esc_html( 'The form was not found in Kobo.' ), $partial, 404, null, $e );
 		}
 		if ( $e instanceof TransportException ) {
 			if ( $e->timedOut() ) {
-				return new self( self::REASON_TIMEOUT, 'The Kobo server did not answer in time.', $partial, null, null, $e );
+				return new self( esc_html( self::REASON_TIMEOUT ), esc_html( 'The Kobo server did not answer in time.' ), $partial, null, null, $e );
 			}
 			if ( ( self::status( $e ) ?? 0 ) >= 500 ) {
-				return new self( self::REASON_SERVER_ERROR, 'The Kobo server had an error.', $partial, self::status( $e ), null, $e );
+				return new self( esc_html( self::REASON_SERVER_ERROR ), esc_html( 'The Kobo server had an error.' ), $partial, self::status( $e ), null, $e );
 			}
-			return new self( self::REASON_UNREACHABLE, 'The Kobo server could not be reached.', $partial, null, null, $e );
+			return new self( esc_html( self::REASON_UNREACHABLE ), esc_html( 'The Kobo server could not be reached.' ), $partial, null, null, $e );
 		}
 		if ( $e instanceof InvalidResponseException ) {
-			return new self( self::REASON_BAD_RESPONSE, 'Kobo sent a response the sync cannot read.', $partial, self::status( $e ), null, $e );
+			return new self( esc_html( self::REASON_BAD_RESPONSE ), esc_html( 'Kobo sent a response the sync cannot read.' ), $partial, self::status( $e ), null, $e );
 		}
 		if ( $e instanceof ApiException ) {
-			return new self( self::REASON_REFUSED, 'Kobo refused the request.', $partial, self::status( $e ), null, $e );
+			return new self( esc_html( self::REASON_REFUSED ), esc_html( 'Kobo refused the request.' ), $partial, self::status( $e ), null, $e );
 		}
-		return new self( self::REASON_BAD_RESPONSE, 'The Kobo request failed.', $partial, self::status( $e ), null, $e );
+		return new self( esc_html( self::REASON_BAD_RESPONSE ), esc_html( 'The Kobo request failed.' ), $partial, self::status( $e ), null, $e );
 	}
 
 	/**

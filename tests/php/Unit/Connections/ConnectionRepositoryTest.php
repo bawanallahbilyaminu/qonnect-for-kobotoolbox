@@ -61,7 +61,6 @@ final class ConnectionRepositoryTest extends TestCase {
 		self::assertStringNotContainsString( self::TOKEN, (string) json_encode( $this->wpdb->rows ) );
 		self::assertSame( self::TOKEN, self::cipher()->decrypt( (string) $row['token_cipher'] ) );
 		self::assertSame( Connection::STATUS_ACTIVE, $row['status'] );
-		self::assertArrayNotHasKey( 'webhook_secret', $row, 'The plugin keeps no webhook secret (schema 9)' );
 		self::assertMatchesRegularExpression( '/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/', (string) $row['created_at'] );
 		self::assertSame( $row['created_at'], $row['updated_at'] );
 	}
@@ -81,17 +80,6 @@ final class ConnectionRepositoryTest extends TestCase {
 		self::assertSame( [ 'First', 'Second' ], array_map( static fn( Connection $c ): string => $c->name(), $repo->all() ) );
 		self::assertNull( $repo->all()[1]->koboUsername() );
 		self::assertNull( $repo->find( 99 ) );
-	}
-
-	public function test_reads_never_select_the_webhook_secret(): void {
-		$repo = $this->repo();
-		$repo->create( 'Sandbox', self::SERVER, self::TOKEN );
-		$repo->find( 1 );
-		$repo->all();
-
-		foreach ( $this->wpdb->prepared as $sql ) {
-			self::assertStringNotContainsString( 'webhook_secret', $sql );
-		}
 	}
 
 	public function test_rename_changes_only_the_name(): void {

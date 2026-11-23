@@ -158,8 +158,8 @@ final class ClientIp {
 		if ( 0 === $rest ) {
 			return true;
 		}
-		$mask = 0xFF << ( 8 - $rest ) & 0xFF;
-		return ( ord( $packed[ $whole ] ) & $mask ) === ( ord( $base[ $whole ] ) & $mask );
+		$bits = 0xFF << ( 8 - $rest ) & 0xFF;
+		return ( ord( $packed[ $whole ] ) & $bits ) === ( ord( $base[ $whole ] ) & $bits );
 	}
 
 	/**

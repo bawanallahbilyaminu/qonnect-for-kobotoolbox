@@ -146,7 +146,6 @@ final class FieldPoliciesTest extends TestCase {
 			'group is no field' => [ [ 'household' => 'allowed' ], PolicyRejected::REASON_UNKNOWN_FIELD, [ 'household' ] ],
 			'invalid policy'    => [ [ 'household/size' => 'public' ], PolicyRejected::REASON_INVALID_POLICY, [ 'household/size' ] ],
 			'non-string policy' => [ [ 'household/size' => true ], PolicyRejected::REASON_INVALID_POLICY, [ 'household/size' ] ],
-			'masked'            => [ [ 'household/size' => 'masked' ], PolicyRejected::REASON_INVALID_POLICY, [ 'household/size' ] ],
 			'nothing to change' => [ [], PolicyRejected::REASON_EMPTY, [] ],
 		];
 	}

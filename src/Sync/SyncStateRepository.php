@@ -85,7 +85,7 @@ final class SyncStateRepository {
 	public function advanceCursor( int $formId, string $cursor ): void {
 		$value = SyncState::toDatabase( $cursor );
 		if ( null === $value ) {
-			throw new FormNotSaved( 'The sync position is not a valid time.' );
+			throw new FormNotSaved( esc_html( 'The sync position is not a valid time.' ) );
 		}
 		$state = $this->state( $formId );
 		if ( null !== $state && null !== $state->cursor() && strcmp( $state->cursor(), $cursor ) >= 0 ) {
@@ -107,7 +107,7 @@ final class SyncStateRepository {
 	public function saveSyncedFields( int $formId, array $paths, bool $resetCursor ): void {
 		$json = wp_json_encode( array_values( $paths ) );
 		if ( ! is_string( $json ) ) {
-			throw new FormNotSaved( 'The synced fields could not be encoded.' );
+			throw new FormNotSaved( esc_html( 'The synced fields could not be encoded.' ) );
 		}
 		$columns = [ 'synced_fields' => $json ];
 		if ( $resetCursor ) {
@@ -277,7 +277,7 @@ final class SyncStateRepository {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom table owned by this plugin.
 		$ok = $wpdb->update( $this->table, $columns, [ 'id' => $formId ], null, [ '%d' ] );
 		if ( false === $ok ) {
-			throw new FormNotSaved( 'The sync state could not be saved.' );
+			throw new FormNotSaved( esc_html( 'The sync state could not be saved.' ) );
 		}
 	}
 }

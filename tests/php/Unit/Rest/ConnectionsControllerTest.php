@@ -125,10 +125,10 @@ final class ConnectionsControllerTest extends TestCase {
 		$body = $result instanceof \WP_Error
 			? (string) json_encode( [ $result->get_error_code(), $result->get_error_message(), $result->get_error_data() ] )
 			: (string) json_encode( $result instanceof \WP_REST_Response ? $result->get_data() : $result );
-		// Fragments ("not even masked") are checked for the distinctive test token;
+		// Fragments of the token are checked for the distinctive test token;
 		// mock control tokens such as "invalid-token" share words with messages.
 		$fragments = self::TOKEN === $token ? [ substr( $token, 0, 8 ), substr( $token, -8 ), substr( $token, -4 ) ] : [];
-		foreach ( array_merge( [ $token, '"v1:', 'token_cipher', 'webhook' ], $fragments ) as $secret ) {
+		foreach ( array_merge( [ $token, '"v1:', 'token_cipher' ], $fragments ) as $secret ) {
 			self::assertStringNotContainsString( $secret, $body, 'Response leaks ' . $secret );
 		}
 	}
@@ -579,12 +579,12 @@ final class ConnectionsControllerTest extends TestCase {
 		\Brain\Monkey\Filters\expectApplied( 'qonnect_connection_deleting' )
 			->once()
 			->with( [], $id )
-			->andReturn( [ 'A REST Service is left in KoboToolbox.', 42 ] );
+			->andReturn( [ 'Something another plugin set up is left in KoboToolbox.', 42 ] );
 
 		$result = $this->call( 'delete', [ 'id' => (string) $id ], null, 'DELETE' );
 
 		self::assertInstanceOf( \WP_REST_Response::class, $result );
-		self::assertSame( [ 'A REST Service is left in KoboToolbox.' ], $result->get_data()['warnings'], 'Text only' );
+		self::assertSame( [ 'Something another plugin set up is left in KoboToolbox.' ], $result->get_data()['warnings'], 'Text only' );
 	}
 
 	public function test_fr05_delete_removes_the_connection(): void {

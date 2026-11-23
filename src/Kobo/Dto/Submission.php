@@ -82,13 +82,13 @@ final class Submission {
 	 */
 	public static function fromArray( array $data ): self {
 		if ( ! isset( $data['_id'] ) || ! is_numeric( $data['_id'] ) ) {
-			throw new InvalidResponseException( 'Submission without _id in Kobo response.' );
+			throw new InvalidResponseException( esc_html( 'Submission without _id in Kobo response.' ) );
 		}
 		if ( ! isset( $data['_uuid'] ) || ! is_string( $data['_uuid'] ) || '' === $data['_uuid'] ) {
-			throw new InvalidResponseException( 'Submission without _uuid in Kobo response.' );
+			throw new InvalidResponseException( esc_html( 'Submission without _uuid in Kobo response.' ) );
 		}
 		if ( ! isset( $data['_submission_time'] ) || ! is_string( $data['_submission_time'] ) ) {
-			throw new InvalidResponseException( 'Submission without _submission_time in Kobo response.' );
+			throw new InvalidResponseException( esc_html( 'Submission without _submission_time in Kobo response.' ) );
 		}
 
 		$validation = null;

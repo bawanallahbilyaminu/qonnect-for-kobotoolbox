@@ -148,19 +148,18 @@ final class TokenCipher {
 	 */
 	public function encrypt( #[\SensitiveParameter] string $token ): string {
 		if ( '' === trim( $token ) ) {
-			throw new EmptyToken( 'An empty token cannot be stored.' );
+			throw new EmptyToken( esc_html( 'An empty token cannot be stored.' ) );
 		}
 		$key = $this->key();
 		try {
 			$nonce = random_bytes( self::NONCE_BYTES );
 			$box   = sodium_crypto_secretbox( $token, $nonce, $key );
 		} catch ( \Exception $e ) {
-			throw new CipherUnavailable( 'The token could not be encrypted.' );
+			throw new CipherUnavailable( esc_html( 'The token could not be encrypted.' ) );
 		} finally {
 			self::wipe( $key );
 		}
-		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- binary ciphertext to a text column, not obfuscation.
-		return self::VERSION_PREFIX . base64_encode( $nonce . $box );
+		return self::VERSION_PREFIX . sodium_bin2base64( $nonce . $box, SODIUM_BASE64_VARIANT_ORIGINAL );
 	}
 
 	/**
@@ -175,15 +174,18 @@ final class TokenCipher {
 		$key = $this->key();
 		try {
 			if ( '' === $cipher ) {
-				throw new DecryptionFailed( 'No token is stored.' );
+				throw new DecryptionFailed( esc_html( 'No token is stored.' ) );
 			}
 			if ( 0 !== strpos( $cipher, self::VERSION_PREFIX ) ) {
-				throw new DecryptionFailed( 'The stored token is in an unknown format.' );
+				throw new DecryptionFailed( esc_html( 'The stored token is in an unknown format.' ) );
 			}
-			// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- reading our own stored ciphertext.
-			$raw = base64_decode( substr( $cipher, strlen( self::VERSION_PREFIX ) ), true );
-			if ( false === $raw || strlen( $raw ) <= self::NONCE_BYTES + self::MAC_BYTES ) {
-				throw new DecryptionFailed( 'The stored token is damaged.' );
+			try {
+				$raw = sodium_base642bin( substr( $cipher, strlen( self::VERSION_PREFIX ) ), SODIUM_BASE64_VARIANT_ORIGINAL );
+			} catch ( \SodiumException $e ) {
+				$raw = '';
+			}
+			if ( strlen( $raw ) <= self::NONCE_BYTES + self::MAC_BYTES ) {
+				throw new DecryptionFailed( esc_html( 'The stored token is damaged.' ) );
 			}
 			try {
 				$plain = sodium_crypto_secretbox_open( substr( $raw, self::NONCE_BYTES ), substr( $raw, 0, self::NONCE_BYTES ), $key );
@@ -194,7 +196,7 @@ final class TokenCipher {
 			self::wipe( $key );
 		}
 		if ( ! is_string( $plain ) || '' === $plain ) {
-			throw new DecryptionFailed( 'The stored token could not be decrypted. It may be damaged, or the encryption key in wp-config.php changed.' );
+			throw new DecryptionFailed( esc_html( 'The stored token could not be decrypted. It may be damaged, or the encryption key in wp-config.php changed.' ) );
 		}
 		return $plain;
 	}
@@ -218,21 +220,23 @@ final class TokenCipher {
 	 */
 	private function key(): string {
 		if ( ! $this->sodiumAvailable ) {
-			throw new CipherUnavailable( 'Token encryption needs the PHP sodium functions, which are not available.' );
+			throw new CipherUnavailable( esc_html( 'Token encryption needs the PHP sodium functions, which are not available.' ) );
 		}
 		foreach ( $this->keyParts as $part ) {
 			if ( '' === trim( $part ) || self::PLACEHOLDER_SALT === trim( $part ) ) {
 				throw new CipherUnavailable(
-					$this->dedicatedKey
-						? 'QONNECT_ENCRYPTION_KEY must be set to a unique value in wp-config.php.'
-						: 'AUTH_KEY and SECURE_AUTH_SALT must be set to unique values in wp-config.php.'
+					esc_html(
+						$this->dedicatedKey
+							? 'QONNECT_ENCRYPTION_KEY must be set to a unique value in wp-config.php.'
+							: 'AUTH_KEY and SECURE_AUTH_SALT must be set to unique values in wp-config.php.'
+					)
 				);
 			}
 		}
 		try {
 			return sodium_crypto_generichash( implode( '', $this->keyParts ), '', self::KEY_BYTES );
 		} catch ( \Exception $e ) {
-			throw new CipherUnavailable( 'The encryption key could not be derived.' );
+			throw new CipherUnavailable( esc_html( 'The encryption key could not be derived.' ) );
 		}
 	}
 

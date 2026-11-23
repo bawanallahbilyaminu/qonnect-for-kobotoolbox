@@ -143,22 +143,22 @@ final class StrictRules implements PrivacyRules {
 		if ( $size === $form->displaySettings()->minGroupSize() || $size >= $floor ) {
 			return;
 		}
-		// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a message for the REST layer, which escapes it; not output.
 		throw new SettingRefused(
 			'qonnect_setting_invalid',
-			sprintf(
-				/* translators: 1: lowest minimum group size; 2: highest. */
-				__( 'Groups smaller than %1$d can identify people. Choose a minimum group size from %1$d to %2$d.', 'qonnect-for-kobotoolbox' ),
-				$floor,
-				FormSettings::MIN_GROUP_HIGHEST
+			esc_html(
+				sprintf(
+					/* translators: 1: lowest minimum group size; 2: highest. */
+					__( 'Groups smaller than %1$d can identify people. Choose a minimum group size from %1$d to %2$d.', 'qonnect-for-kobotoolbox' ),
+					$floor,
+					FormSettings::MIN_GROUP_HIGHEST
+				)
 			),
 			400,
 			[
 				'setting' => 'min_group_size',
-				'allowed' => [ (string) $floor, (string) FormSettings::MIN_GROUP_HIGHEST ],
+				'allowed' => array_map( 'esc_html', [ (string) $floor, (string) FormSettings::MIN_GROUP_HIGHEST ] ),
 			]
 		);
-		// phpcs:enable WordPress.Security.EscapeOutput.ExceptionNotEscaped
 	}
 
 	/**
@@ -173,7 +173,6 @@ final class StrictRules implements PrivacyRules {
 		if ( ! $after || $before || in_array( $confirmations['confirm_exact_groups'] ?? null, [ true, 1, '1', 'true' ], true ) ) {
 			return;
 		}
-		// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a message for the REST layer, which escapes it; not output.
-		throw new SettingRefused( self::E_EXACT_UNCONFIRMED, __( 'This form’s minimum group size is off, so with aggregate only its filtered counts show exact small groups, which can identify people. Confirm that you want this.', 'qonnect-for-kobotoolbox' ), 400 );
+		throw new SettingRefused( esc_html( self::E_EXACT_UNCONFIRMED ), esc_html__( 'This form’s minimum group size is off, so with aggregate only its filtered counts show exact small groups, which can identify people. Confirm that you want this.', 'qonnect-for-kobotoolbox' ), 400 );
 	}
 }

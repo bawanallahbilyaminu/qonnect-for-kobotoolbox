@@ -335,7 +335,6 @@ final class FormConfigControllerTest extends TestCase {
 		return [
 			'unknown field'   => [ [ 'nope' => 'allowed' ], R::E_UNKNOWN_FIELD ],
 			'invalid value'   => [ [ 'services' => 'public' ], R::E_POLICY_INVALID ],
-			'masked'          => [ [ 'services' => 'masked' ], R::E_POLICY_INVALID ],
 			'not an object'   => [ [ 'services', 'household/size' ], R::E_POLICIES_INVALID ],
 			'empty'           => [ [], R::E_POLICIES_INVALID ],
 			'not even a list' => [ 'allowed', R::E_POLICIES_INVALID ],

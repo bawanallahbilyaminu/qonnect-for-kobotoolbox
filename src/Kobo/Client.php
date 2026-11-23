@@ -140,7 +140,7 @@ class Client {
 		// data, so success alone does not prove the token: only a
 		// real account name does.
 		if ( '' === $username || 0 === strcasecmp( $username, self::ANONYMOUS_USER ) ) {
-			throw new AuthException( 'The server did not identify an account for this token.' );
+			throw new AuthException( esc_html( 'The server did not identify an account for this token.' ) );
 		}
 		$details = isset( $json['extra_details'] ) && is_array( $json['extra_details'] ) ? $json['extra_details'] : [];
 		$require = isset( $details['require_auth'] ) && is_bool( $details['require_auth'] ) ? $details['require_auth'] : null;
@@ -268,21 +268,21 @@ class Client {
 	 */
 	final protected function withToken( string $label, string $url, callable $send ): HttpResponse {
 		if ( ! $this->endpoints->isSameServer( $url ) ) {
-			throw new InvalidResponseException( 'Refusing to send the token to another host.' );
+			throw new InvalidResponseException( esc_html( 'Refusing to send the token to another host.' ) );
 		}
 
 		try {
 			$token = $this->tokens->tokenForClient( $this->connection );
 		} catch ( CipherException $e ) {
-			throw new TokenUnreadableException( 'Kobo tokens cannot be decrypted on this site.' );
+			throw new TokenUnreadableException( esc_html( 'Kobo tokens cannot be decrypted on this site.' ) );
 		}
 		if ( null === $token ) {
 			// The repository has marked the connection needs_reauth.
-			throw new TokenUnreadableException( 'The saved Kobo token could not be decrypted and must be re-entered.' );
+			throw new TokenUnreadableException( esc_html( 'The saved Kobo token could not be decrypted and must be re-entered.' ) );
 		}
 		if ( '' === trim( $token ) ) {
 			// Never send an anonymous request: Kobo would answer 200 with no data.
-			throw new TokenUnreadableException( 'The saved Kobo token is empty.' );
+			throw new TokenUnreadableException( esc_html( 'The saved Kobo token is empty.' ) );
 		}
 
 		$headers = [
@@ -320,7 +320,7 @@ class Client {
 	final protected static function decode( HttpResponse $response ): array {
 		$json = json_decode( $response->body(), true );
 		if ( ! is_array( $json ) ) {
-			throw new InvalidResponseException( 'The server did not return JSON.' );
+			throw new InvalidResponseException( esc_html( 'The server did not return JSON.' ) );
 		}
 		return $json;
 	}
@@ -343,7 +343,7 @@ class Client {
 			throw new AuthException( esc_html( sprintf( 'Kobo rejected the token (HTTP %d).', $status ) ), (int) $status );
 		}
 		if ( 404 === $status ) {
-			throw new NotFoundException( 'Kobo resource not found (HTTP 404).', 404 );
+			throw new NotFoundException( esc_html( 'Kobo resource not found (HTTP 404).' ), 404 );
 		}
 		if ( 429 === $status ) {
 			throw new RateLimitException( (int) self::retryAfter( $response->header( 'retry-after' ) ) );
@@ -382,7 +382,7 @@ class Client {
 	 */
 	private static function results( array $json ): array {
 		if ( ! isset( $json['results'] ) || ! is_array( $json['results'] ) ) {
-			throw new InvalidResponseException( 'Paginated Kobo response without results.' );
+			throw new InvalidResponseException( esc_html( 'Paginated Kobo response without results.' ) );
 		}
 		$out = [];
 		foreach ( $json['results'] as $item ) {

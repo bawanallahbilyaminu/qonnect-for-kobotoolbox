@@ -95,17 +95,15 @@ final class FormImporter {
 	public function import( Connection $connection, Client $client, string $assetUid ): ImportResult {
 		$connectionId = $connection->id();
 		if ( null === $connectionId ) {
-			throw new \InvalidArgumentException( 'Only saved connections can import forms.' );
+			throw new \InvalidArgumentException( esc_html( 'Only saved connections can import forms.' ) );
 		}
 
 		$asset = $client->getAsset( $assetUid );
 		if ( ! $asset->isSurvey() ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a reason code for the REST layer, which shows its own escaped message.
-			throw new FormNotImportable( FormNotImportable::REASON_NOT_A_SURVEY, 'This Kobo item is a library item, not a form.' );
+			throw new FormNotImportable( esc_html( FormNotImportable::REASON_NOT_A_SURVEY ), esc_html( 'This Kobo item is a library item, not a form.' ) );
 		}
 		if ( ! $asset->isDeployed() ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a reason code for the REST layer, which shows its own escaped message.
-			throw new FormNotImportable( FormNotImportable::REASON_NOT_DEPLOYED, 'This form is not deployed in Kobo yet.' );
+			throw new FormNotImportable( esc_html( FormNotImportable::REASON_NOT_DEPLOYED ), esc_html( 'This form is not deployed in Kobo yet.' ) );
 		}
 		$account = $client->account();
 

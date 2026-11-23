@@ -33,10 +33,10 @@ final class Endpoints {
 		$serverUrl = rtrim( trim( $serverUrl ), '/' );
 		$parts     = wp_parse_url( $serverUrl );
 		if ( ! is_array( $parts ) || ! isset( $parts['scheme'], $parts['host'] ) || ! in_array( strtolower( $parts['scheme'] ), [ 'http', 'https' ], true ) ) {
-			throw new \InvalidArgumentException( 'The Kobo server URL must be an absolute http(s) URL.' );
+			throw new \InvalidArgumentException( esc_html( 'The Kobo server URL must be an absolute http(s) URL.' ) );
 		}
 		if ( isset( $parts['query'] ) || isset( $parts['fragment'] ) || isset( $parts['user'] ) ) {
-			throw new \InvalidArgumentException( 'The Kobo server URL must not contain credentials, a query or a fragment.' );
+			throw new \InvalidArgumentException( esc_html( 'The Kobo server URL must not contain credentials, a query or a fragment.' ) );
 		}
 		$this->base = $serverUrl;
 	}
@@ -71,7 +71,7 @@ final class Endpoints {
 		];
 		if ( null !== $assetType ) {
 			if ( 1 !== preg_match( '/^[a-z_]{1,32}$/', $assetType ) ) {
-				throw new \InvalidArgumentException( 'Invalid asset type.' );
+				throw new \InvalidArgumentException( esc_html( 'Invalid asset type.' ) );
 			}
 			// q=asset_type:survey returns surveys only.
 			$params['q'] = 'asset_type:' . $assetType;
@@ -133,7 +133,7 @@ final class Endpoints {
 	 */
 	public static function uid( string $uid ): string {
 		if ( 1 !== preg_match( '/^[A-Za-z0-9]{1,64}$/', $uid ) ) {
-			throw new \InvalidArgumentException( 'Invalid Kobo asset uid.' );
+			throw new \InvalidArgumentException( esc_html( 'Invalid Kobo asset uid.' ) );
 		}
 		return $uid;
 	}

@@ -199,49 +199,42 @@ final class FormSettings {
 					} elseif ( is_string( $value ) && in_array( $value, $languages, true ) ) {
 						$copy->labelLanguage = $value;
 					} else {
-						// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a setting key and its allowed values for the REST layer, not output.
-						throw new SettingRejected( 'label_language', $languages );
+						throw new SettingRejected( esc_html( 'label_language' ), array_map( 'esc_html', $languages ) );
 					}
 					break;
 				case 'date_format':
 					if ( ! is_string( $value ) || ! in_array( $value, self::DATE_FORMATS, true ) ) {
-						// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a setting key and its allowed values for the REST layer, not output.
-						throw new SettingRejected( 'date_format', self::DATE_FORMATS );
+						throw new SettingRejected( esc_html( 'date_format' ), array_map( 'esc_html', self::DATE_FORMATS ) );
 					}
 					$copy->dateFormat = $value;
 					break;
 				case 'number_format':
 					if ( ! is_string( $value ) || ! in_array( $value, self::NUMBER_FORMATS, true ) ) {
-						// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a setting key and its allowed values for the REST layer, not output.
-						throw new SettingRejected( 'number_format', self::NUMBER_FORMATS );
+						throw new SettingRejected( esc_html( 'number_format' ), array_map( 'esc_html', self::NUMBER_FORMATS ) );
 					}
 					$copy->numberFormat = $value;
 					break;
 				case 'min_group_size':
 					if ( ! self::validMinGroup( $value ) ) {
-						// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a setting key and its allowed range for the REST layer, not output.
-						throw new SettingRejected( 'min_group_size', [ (string) self::MIN_GROUP_LOWEST, (string) self::MIN_GROUP_HIGHEST ] );
+						throw new SettingRejected( esc_html( 'min_group_size' ), array_map( 'esc_html', [ (string) self::MIN_GROUP_LOWEST, (string) self::MIN_GROUP_HIGHEST ] ) );
 					}
 					$copy->minGroupSize = (int) $value;
 					break;
 				case 'aggregate_only':
 					$flag = self::flag( $value );
 					if ( null === $flag ) {
-						// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a setting key and its allowed values for the REST layer, not output.
-						throw new SettingRejected( 'aggregate_only', [ 'true', 'false' ] );
+						throw new SettingRejected( esc_html( 'aggregate_only' ), [ 'true', 'false' ] );
 					}
 					$copy->aggregateOnly = $flag;
 					break;
 				case 'sync_interval':
 					if ( ! self::validSyncInterval( $value ) ) {
-						// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a setting key and its allowed values for the REST layer, not output.
-						throw new SettingRejected( 'sync_interval', array_keys( Scheduler::RECURRENCES ) );
+						throw new SettingRejected( esc_html( 'sync_interval' ), array_map( 'esc_html', array_keys( Scheduler::RECURRENCES ) ) );
 					}
 					$copy->syncInterval = (string) $value;
 					break;
 				default:
-					// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a setting key and its allowed values for the REST layer, not output.
-					throw new SettingRejected( (string) $key, self::KEYS );
+					throw new SettingRejected( esc_html( (string) $key ), array_map( 'esc_html', self::KEYS ) );
 			}
 		}
 		return $copy;

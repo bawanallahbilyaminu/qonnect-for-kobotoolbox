@@ -107,7 +107,7 @@ final class ConnectionRemover {
 					$policies  = $this->policies->deleteForForms( $formIds );
 					$forms     = $this->forms->deleteForConnection( $id );
 					if ( ! $this->connections->delete( $id ) ) {
-						throw new ConnectionNotSaved( 'The connection could not be deleted.' );
+						throw new ConnectionNotSaved( esc_html( 'The connection could not be deleted.' ) );
 					}
 					// Last, once every delete succeeded: nothing cached for these
 					// forms may be served again.
@@ -121,7 +121,7 @@ final class ConnectionRemover {
 				}
 			);
 		} catch ( FormNotSaved | SubmissionNotSaved $e ) {
-			throw new ConnectionNotSaved( 'The connection could not be deleted.' );
+			throw new ConnectionNotSaved( esc_html( 'The connection could not be deleted.' ) );
 		}
 		/**
 		 * A connection was deleted with its forms (the scheduler removes its

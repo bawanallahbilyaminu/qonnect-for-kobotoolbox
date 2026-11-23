@@ -17,12 +17,9 @@ namespace Qonnect\Kobo\Tools\MockKobo;
  *   GET /api/v2/assets/?limit=&offset= (or start=, which Kobo's next links use)
  *   GET /api/v2/assets/{uid}/
  *   GET /api/v2/assets/{uid}/data/?start=&limit=&query=&fields=&sort=
- *   GET, POST /api/v2/assets/{uid}/hooks/                 REST Services (HookStore)
- *   GET, PATCH, DELETE /api/v2/assets/{uid}/hooks/{hook}/
  *
- * Hooks follow a real KoboToolbox server: create is
- * 201 with a uid and the fields sent, settings.custom_headers kept; delete
- * is 204; an unknown hook or asset is 404.
+ * A subclass can serve more routes (extraRoute()) and accept requests other
+ * than GET on them (acceptsWrite()).
  *
  * Auth: `Authorization: Token <anything>`; the token `invalid-token` gets 401.
  * Without a token the asset list answers 200 with no results, as real Kobo
@@ -43,7 +40,7 @@ namespace Qonnect\Kobo\Tools\MockKobo;
  * `X-Mock-Retry-After: <seconds>` sets Retry-After for 429 (default 30).
  * `X-Mock-Delay: <seconds>` delays any response; `timeout` delays 30 s.
  */
-final class MockKoboServer {
+class MockKoboServer {
 
 	public const DEFAULT_LIMIT  = 100;
 	public const MAX_LIMIT      = 30000;
@@ -61,20 +58,12 @@ final class MockKoboServer {
 	private FixtureStore $fixtures;
 
 	/**
-	 * REST Services.
-	 *
-	 * @var HookStore
-	 */
-	private HookStore $hooks;
-
-	/**
 	 * Constructor.
 	 *
 	 * @param string $fixtureDir Path to tests/fixtures/kobo.
 	 */
 	public function __construct( string $fixtureDir ) {
 		$this->fixtures = new FixtureStore( $fixtureDir );
-		$this->hooks    = new HookStore( $fixtureDir );
 	}
 
 	/**
@@ -104,8 +93,8 @@ final class MockKoboServer {
 	 * @param MockRequest $request Request.
 	 */
 	private function route( MockRequest $request ): MockResponse {
-		$isHook = 1 === preg_match( '#^/api/v2/assets/[A-Za-z0-9]+/hooks/#', '/' . trim( $request->path, '/' ) . '/' );
-		if ( 'GET' !== $request->method && ! $isHook ) {
+		$path = '/' . trim( $request->path, '/' ) . '/';
+		if ( 'GET' !== $request->method && ! $this->acceptsWrite( $path ) ) {
 			return MockResponse::json( 405, [ 'detail' => 'Method "' . $request->method . '" not allowed.' ] );
 		}
 
@@ -117,8 +106,6 @@ final class MockKoboServer {
 		if ( null !== $mode && '' !== $mode ) {
 			return $this->errorMode( $mode, $request );
 		}
-
-		$path = '/' . trim( $request->path, '/' ) . '/';
 
 		if ( null === $token ) {
 			if ( '/api/v2/assets/' === $path ) {
@@ -142,109 +129,34 @@ final class MockKoboServer {
 		if ( 1 === preg_match( '#^/api/v2/assets/([A-Za-z0-9]+)/data/$#', $path, $m ) ) {
 			return $this->data( $m[1], $request );
 		}
-		if ( 1 === preg_match( '#^/api/v2/assets/([A-Za-z0-9]+)/hooks/(?:([A-Za-z0-9]+)/)?$#', $path, $m ) ) {
-			return $this->hooks( $m[1], $m[2] ?? '', $request );
-		}
-		return self::notFound();
+		return $this->extraRoute( $path, $request ) ?? self::notFound();
 	}
 
 	/**
-	 * REST Services: list, create, read, update, delete.
+	 * Whether a request other than GET is served on this path (none here).
 	 *
-	 * @param string      $asset   Asset uid.
-	 * @param string      $hookUid Hook uid, or '' for the list.
+	 * @param string $path Path with leading and trailing slashes.
+	 */
+	protected function acceptsWrite( string $path ): bool { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- a subclass decides by path.
+		return false;
+	}
+
+	/**
+	 * A route a subclass serves, after the auth and error-mode checks; null
+	 * when it has none for this path (then 404).
+	 *
+	 * @param string      $path    Path with leading and trailing slashes.
 	 * @param MockRequest $request Request.
 	 */
-	private function hooks( string $asset, string $hookUid, MockRequest $request ): MockResponse {
-		if ( null === $this->fixtures->asset( $asset ) ) {
-			return self::notFound();
-		}
-		if ( '' === $hookUid ) {
-			if ( 'GET' === $request->method ) {
-				$all = $this->hooks->all( $asset );
-				return MockResponse::json(
-					200,
-					[
-						'count'    => count( $all ),
-						'next'     => null,
-						'previous' => null,
-						'results'  => $all,
-					]
-				);
-			}
-			if ( 'POST' !== $request->method ) {
-				return MockResponse::json( 405, [ 'detail' => 'Method "' . $request->method . '" not allowed.' ] );
-			}
-			$sent = json_decode( $request->body, true );
-			if ( ! is_array( $sent ) || ! isset( $sent['name'], $sent['endpoint'] ) || ! is_string( $sent['endpoint'] ) || 1 !== preg_match( '#^https?://#', $sent['endpoint'] ) ) {
-				return MockResponse::json( 400, [ 'endpoint' => [ 'Enter a valid URL.' ] ] );
-			}
-			$uid  = 'h' . substr( hash( 'sha256', $asset . microtime() . random_int( 0, PHP_INT_MAX ) ), 0, 21 );
-			$hook = self::hook( $request, $asset, $uid, $sent, [] );
-			$this->hooks->put( $asset, $hook );
-			return MockResponse::json( 201, $hook );
-		}
-
-		$hook = $this->hooks->find( $asset, $hookUid );
-		if ( null === $hook ) {
-			return self::notFound();
-		}
-		switch ( $request->method ) {
-			case 'GET':
-				return MockResponse::json( 200, $hook );
-			case 'PATCH':
-				$sent = json_decode( $request->body, true );
-				if ( ! is_array( $sent ) ) {
-					return MockResponse::json( 400, [ 'detail' => 'JSON parse error.' ] );
-				}
-				$hook = self::hook( $request, $asset, $hookUid, $sent, $hook );
-				$this->hooks->put( $asset, $hook );
-				return MockResponse::json( 200, $hook );
-			case 'DELETE':
-				$this->hooks->delete( $asset, $hookUid );
-				return new MockResponse( 204, [], '' );
-			default:
-				return MockResponse::json( 405, [ 'detail' => 'Method "' . $request->method . '" not allowed.' ] );
-		}
+	protected function extraRoute( string $path, MockRequest $request ): ?MockResponse { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- a subclass serves its own routes.
+		return null;
 	}
 
 	/**
-	 * A hook as Kobo returns it: the fields sent over the stored ones.
-	 *
-	 * @param MockRequest          $request Request.
-	 * @param string               $asset   Asset uid.
-	 * @param string               $uid     Hook uid.
-	 * @param array<mixed>         $sent    Fields sent.
-	 * @param array<string, mixed> $stored  Stored hook ([] when new).
-	 * @return array<string, mixed>
+	 * The fixture store.
 	 */
-	private static function hook( MockRequest $request, string $asset, string $uid, array $sent, array $stored ): array {
-		$hook = $stored + [
-			'name'               => '',
-			'endpoint'           => '',
-			'active'             => true,
-			'export_type'        => 'json',
-			'auth_level'         => 'no_auth',
-			'settings'           => [],
-			'email_notification' => true,
-			'subset_fields'      => [],
-			'payload_template'   => '',
-			'success_count'      => 0,
-			'failed_count'       => 0,
-			'pending_count'      => 0,
-		];
-		foreach ( [ 'name', 'endpoint', 'active', 'export_type', 'auth_level', 'settings', 'email_notification', 'subset_fields', 'payload_template' ] as $key ) {
-			if ( array_key_exists( $key, $sent ) ) {
-				$hook[ $key ] = $sent[ $key ];
-			}
-		}
-		$base                  = $request->baseUrl . '/api/v2/assets/' . $asset;
-		$hook['uid']           = $uid;
-		$hook['asset']         = $base . '/';
-		$hook['url']           = $base . '/hooks/' . $uid . '/';
-		$hook['logs_url']      = $base . '/hooks/' . $uid . '/logs/';
-		$hook['date_modified'] = gmdate( 'Y-m-d\TH:i:s\Z' );
-		return $hook;
+	final protected function fixtures(): FixtureStore {
+		return $this->fixtures;
 	}
 
 	/**
@@ -547,7 +459,7 @@ final class MockKoboServer {
 	/**
 	 * Kobo-style 404.
 	 */
-	private static function notFound(): MockResponse {
+	final protected static function notFound(): MockResponse {
 		return MockResponse::json( 404, [ 'detail' => 'Not found.' ] );
 	}
 }

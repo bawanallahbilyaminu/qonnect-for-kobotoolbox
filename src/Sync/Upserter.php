@@ -211,7 +211,7 @@ final class Upserter {
 	public function toRecord( Submission $submission, Allowlist $allowed ): SubmissionRecord {
 		$submittedAt = SyncState::toDatabase( $submission->submissionTime() );
 		if ( null === $submittedAt ) {
-			throw new InvalidResponseException( 'A submission has an unreadable _submission_time.' );
+			throw new InvalidResponseException( esc_html( 'A submission has an unreadable _submission_time.' ) );
 		}
 		$shared = $this->policy->filterRecord( $submission->record(), $allowed );
 		return new SubmissionRecord(

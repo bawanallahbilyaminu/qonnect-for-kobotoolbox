@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Qonnect\Kobo\Tests\Unit\Connections;
 
-use PHPUnit\Framework\TestCase;
+use Qonnect\Kobo\Tests\Unit\TestCase;
 use Qonnect\Kobo\Connections\CipherException;
 use Qonnect\Kobo\Connections\CipherUnavailable;
 use Qonnect\Kobo\Connections\DecryptionFailed;
@@ -15,9 +15,16 @@ use Qonnect\Kobo\Connections\TokenCipher;
  */
 final class TokenCipherTest extends TestCase {
 
-	private const AUTH_KEY  = 'synthetic-auth-key-0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJ';
-	private const SALT      = 'synthetic-secure-auth-salt-ZYXWVUTSRQPONMLKJIHGFEDCBA9876543210zyx';
-	private const TOKEN     = 'synthetictoken0123456789abcdef0123456789';
+	private const AUTH_KEY = 'synthetic-auth-key-0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJ';
+	private const SALT     = 'synthetic-secure-auth-salt-ZYXWVUTSRQPONMLKJIHGFEDCBA9876543210zyx';
+	private const TOKEN    = 'synthetictoken0123456789abcdef0123456789';
+	/**
+	 * self::TOKEN encrypted with self::AUTH_KEY and self::SALT by the plugin
+	 * before it used sodium's base64 functions: stored
+	 * tokens of that time must still decrypt.
+	 */
+	private const STORED_BEFORE = 'v1:VpR8qT7sj1KJIJ9IQMELxWauLiZfbB8j86zZk2ae+hMwAh1ddxzor92Pr9LtuS7QJ+eDdegpZhyyeywGdOAWenDVym0YrjO4kEGuP8HOu7M=';
+
 	private const DEDICATED = 'synthetic-dedicated-key-QWERTYUIOPasdfghjkl0987654321zxcvbnmMNBVCXZ';
 
 	protected function setUp(): void {
@@ -35,9 +42,9 @@ final class TokenCipherTest extends TestCase {
 	 * Re-encodes a stored value after changing one byte of its binary payload.
 	 */
 	private static function flipByte( string $stored, int $offset ): string {
-		$raw            = (string) base64_decode( substr( $stored, strlen( TokenCipher::VERSION_PREFIX ) ), true );
+		$raw            = sodium_base642bin( substr( $stored, strlen( TokenCipher::VERSION_PREFIX ) ), SODIUM_BASE64_VARIANT_ORIGINAL );
 		$raw[ $offset ] = chr( ord( $raw[ $offset ] ) ^ 0x01 );
-		return TokenCipher::VERSION_PREFIX . base64_encode( $raw );
+		return TokenCipher::VERSION_PREFIX . sodium_bin2base64( $raw, SODIUM_BASE64_VARIANT_ORIGINAL );
 	}
 
 	public function test_sec01_round_trip(): void {
@@ -51,7 +58,7 @@ final class TokenCipherTest extends TestCase {
 
 		self::assertStringStartsWith( 'v1:', $stored );
 		self::assertStringNotContainsString( self::TOKEN, $stored );
-		self::assertNotFalse( base64_decode( substr( $stored, 3 ), true ) );
+		self::assertNotSame( '', sodium_base642bin( substr( $stored, 3 ), SODIUM_BASE64_VARIANT_ORIGINAL ) );
 	}
 
 	public function test_each_encryption_uses_a_fresh_nonce(): void {
@@ -62,7 +69,7 @@ final class TokenCipherTest extends TestCase {
 
 	public function test_adr0003_key_and_layout(): void {
 		$stored = self::cipher()->encrypt( self::TOKEN );
-		$raw    = (string) base64_decode( substr( $stored, 3 ), true );
+		$raw    = sodium_base642bin( substr( $stored, 3 ), SODIUM_BASE64_VARIANT_ORIGINAL );
 		$key    = sodium_crypto_generichash( self::AUTH_KEY . self::SALT, '', SODIUM_CRYPTO_SECRETBOX_KEYBYTES );
 
 		$plain = sodium_crypto_secretbox_open(
@@ -93,7 +100,7 @@ final class TokenCipherTest extends TestCase {
 			'flipped MAC byte'        => [ static fn( string $s ): string => self::flipByte( $s, 24 ) ],
 			'flipped nonce byte'      => [ static fn( string $s ): string => self::flipByte( $s, 0 ) ],
 			'truncated'               => [ static fn( string $s ): string => substr( $s, 0, 20 ) ],
-			'last byte dropped'       => [ static fn( string $s ): string => TokenCipher::VERSION_PREFIX . base64_encode( substr( (string) base64_decode( substr( $s, 3 ), true ), 0, -1 ) ) ],
+			'last byte dropped'       => [ static fn( string $s ): string => TokenCipher::VERSION_PREFIX . sodium_bin2base64( substr( sodium_base642bin( substr( $s, 3 ), SODIUM_BASE64_VARIANT_ORIGINAL ), 0, -1 ), SODIUM_BASE64_VARIANT_ORIGINAL ) ],
 			'not base64'              => [ static fn(): string => 'v1:***not base64***' ],
 			'unknown version'         => [ static fn( string $s ): string => 'v2:' . substr( $s, 3 ) ],
 			'no version prefix'       => [ static fn( string $s ): string => substr( $s, 3 ) ],
@@ -140,7 +147,7 @@ final class TokenCipherTest extends TestCase {
 		// A well-formed value whose plaintext is empty (not producible by encrypt()).
 		$key    = sodium_crypto_generichash( self::AUTH_KEY . self::SALT, '', SODIUM_CRYPTO_SECRETBOX_KEYBYTES );
 		$nonce  = random_bytes( SODIUM_CRYPTO_SECRETBOX_NONCEBYTES );
-		$stored = 'v1:' . base64_encode( $nonce . sodium_crypto_secretbox( '', $nonce, $key ) );
+		$stored = 'v1:' . sodium_bin2base64( $nonce . sodium_crypto_secretbox( '', $nonce, $key ), SODIUM_BASE64_VARIANT_ORIGINAL );
 
 		$this->expectException( DecryptionFailed::class );
 		self::cipher()->decrypt( $stored );
@@ -257,7 +264,7 @@ final class TokenCipherTest extends TestCase {
 	public function test_adr0003_dedicated_key_round_trips_and_uses_its_own_derivation(): void {
 		$cipher = TokenCipher::fromKey( self::DEDICATED );
 		$stored = $cipher->encrypt( self::TOKEN );
-		$raw    = (string) base64_decode( substr( $stored, 3 ), true );
+		$raw    = sodium_base642bin( substr( $stored, 3 ), SODIUM_BASE64_VARIANT_ORIGINAL );
 		$key    = sodium_crypto_generichash( self::DEDICATED, '', SODIUM_CRYPTO_SECRETBOX_KEYBYTES );
 
 		self::assertTrue( $cipher->usesDedicatedKey() );
@@ -377,5 +384,16 @@ final class TokenCipherTest extends TestCase {
 
 		$this->expectException( CipherUnavailable::class );
 		TokenCipher::fromWordPress()->encrypt( self::TOKEN );
+	}
+
+	public function test_sec01_a_token_stored_before_the_sodium_base64_functions_still_decrypts(): void {
+		self::assertSame( self::TOKEN, self::cipher()->decrypt( self::STORED_BEFORE ) );
+		// The new encoding is the same alphabet with padding.
+		self::assertMatchesRegularExpression( '#^v1:[A-Za-z0-9+/]+={0,2}$#', self::cipher()->encrypt( self::TOKEN ) );
+	}
+
+	public function test_a_value_that_is_not_base64_is_damaged(): void {
+		$this->expectException( DecryptionFailed::class );
+		self::cipher()->decrypt( TokenCipher::VERSION_PREFIX . 'not base64 at all!' );
 	}
 }

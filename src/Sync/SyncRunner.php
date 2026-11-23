@@ -329,12 +329,12 @@ final class SyncRunner {
 				'reason'   => $e->reason(),
 			];
 		} catch ( FormNotSaved $e ) {
-			$failure = new SyncFailed( SyncFailed::REASON_STORAGE, 'The sync state could not be saved.', new PullResult(), null, null, $e );
+			$failure = new SyncFailed( esc_html( SyncFailed::REASON_STORAGE ), esc_html( 'The sync state could not be saved.' ), new PullResult(), null, null, $e );
 		} catch ( \Throwable $e ) {
 			// A bug must not stop other cron events; the class name is enough
 			// to investigate, and never carries an answer.
 			$this->log->log( 'error', 'sync', sprintf( 'Form %d: unexpected %s during sync.', $form->id(), get_class( $e ) ), $form->id() );
-			$failure = new SyncFailed( SyncFailed::REASON_INTERNAL, 'Unexpected error during sync.', new PullResult() );
+			$failure = new SyncFailed( esc_html( SyncFailed::REASON_INTERNAL ), esc_html( 'Unexpected error during sync.' ), new PullResult() );
 		}
 		$this->recordFailure( $form, $failure );
 		return [

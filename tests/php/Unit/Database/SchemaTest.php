@@ -57,70 +57,19 @@ final class SchemaTest extends TestCase {
 	}
 
 	public function test_install_runs_dbdelta_and_records_version(): void {
-		$this->migrationDouble( false, false );
+		$queries = [];
+		$this->wpdb->shouldReceive( 'query' )->andReturnUsing(
+			static function ( string $q ) use ( &$queries ): int {
+				$queries[] = $q;
+				return 1;
+			}
+		);
 		Functions\expect( 'dbDelta' )->once()->with( Mockery::on( static fn( $q ) => is_array( $q ) && 6 === count( $q ) ) );
 		Functions\expect( 'update_option' )->once()->with( 'qonnect_db_version', Schema::VERSION );
 
 		( new Schema( $this->wpdb ) )->install();
 
-		self::assertSame( [], $this->queries, 'A fresh install migrates nothing' );
-	}
-
-	public function test_schemas_8_and_9_block_unknown_policies_then_drop_retired_columns(): void {
-		$this->migrationDouble( true, true );
-		$order = [];
-		Functions\expect( 'dbDelta' )->once()->andReturnUsing(
-			function () use ( &$order ): array {
-				$order[] = count( $this->queries );
-				return [];
-			}
-		);
-		Functions\expect( 'update_option' )->once()->with( 'qonnect_db_version', '9' );
-
-		( new Schema( $this->wpdb ) )->install();
-
-		self::assertSame(
-			[
-				"UPDATE `wp_3_qonnect_field_policies` SET policy = 'blocked' WHERE policy NOT IN ('blocked', 'allowed')",
-				'ALTER TABLE `wp_3_qonnect_field_policies` DROP COLUMN `mask_mode`',
-				'ALTER TABLE `wp_3_qonnect_connections` DROP COLUMN `webhook_secret`',
-			],
-			$this->queries
-		);
-		self::assertSame( [ 1 ], $order, 'Masked rows become blocked before dbDelta narrows the enum' );
-	}
-
-	/** @var string[] */
-	private array $queries = [];
-
-	private function migrationDouble( bool $tableExists, bool $maskColumn ): void {
-		$this->wpdb->shouldReceive( 'prepare' )->andReturnUsing(
-			static fn( string $q, ...$a ): string => vsprintf(
-				strtr(
-					$q,
-					[
-						'%i' => '`%s`',
-						'%s' => "'%s'",
-					]
-				),
-				$a
-			)
-		);
-		$this->wpdb->shouldReceive( 'esc_like' )->andReturnUsing( static fn( string $s ): string => $s );
-		$this->wpdb->shouldReceive( 'get_var' )->andReturnUsing(
-			static function ( string $q ) use ( $tableExists, $maskColumn ) {
-				if ( 0 === strpos( $q, 'SHOW TABLES' ) ) {
-					return $tableExists ? 'wp_3_qonnect_field_policies' : null;
-				}
-				return $maskColumn ? 'mask_mode' : null;
-			}
-		);
-		$this->wpdb->shouldReceive( 'query' )->andReturnUsing(
-			function ( string $q ): int {
-				$this->queries[] = $q;
-				return 1;
-			}
-		);
+		self::assertSame( [], $queries, 'dbDelta() does all the work; no other query runs' );
 	}
 
 	public function test_is_current_compares_stored_version(): void {
