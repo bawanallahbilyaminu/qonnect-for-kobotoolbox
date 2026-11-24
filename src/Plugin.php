@@ -70,7 +70,7 @@ use Qonnect\Kobo\Sync\Watchdog;
  */
 final class Plugin {
 
-	public const VERSION = '0.1.1';
+	public const VERSION = '0.1.2';
 
 	/**
 	 * Service factories keyed by class name.

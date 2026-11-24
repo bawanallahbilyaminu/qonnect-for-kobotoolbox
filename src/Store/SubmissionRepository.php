@@ -289,6 +289,9 @@ final class SubmissionRepository implements SubmissionReader {
 	 * (form_id, submitted_at) index; a value sort orders by the number first
 	 * when the field is numeric (the CASE is NULL otherwise), then by text.
 	 *
+	 * On MySQL 8 a text search has its own statements (searchAnswers()):
+	 * MySQL's JSON_SEARCH compares letters exactly, MariaDB's does not.
+	 *
 	 * @param int       $formId  Form id.
 	 * @param Allowlist $allowed Shared fields now.
 	 * @param DataQuery $query   Validated query (paths already checked as shared).
@@ -296,12 +299,15 @@ final class SubmissionRepository implements SubmissionReader {
 	 */
 	public function search( int $formId, Allowlist $allowed, DataQuery $query ): array {
 		$wpdb       = $this->wpdb;
-		$conditions = $this->matchParams( $formId, $query, true );
+		$answers    = null !== $query->search && '' !== $query->search && $this->hasJsonTable();
+		$conditions = $this->matchParams( $formId, $query, true, $answers );
 		$perPage    = max( 1, $query->perPage );
 		$offset     = ( max( 1, $query->page ) - 1 ) * $perPage;
 		$asc        = 'asc' === $query->sortDir;
 		$page       = [ $perPage, $offset ];
-		if ( DataQuery::SORT_TIME === $query->sortPath ) {
+		if ( $answers ) {
+			$rows = $this->searchAnswers( $query, $conditions, $page );
+		} elseif ( DataQuery::SORT_TIME === $query->sortPath ) {
 			$params = array_merge( [ $this->table ], $conditions, $page );
 			if ( $asc ) {
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- the plugin's own table, no WordPress API; callers cache responses; the values come as one array, one per placeholder.
@@ -322,7 +328,7 @@ final class SubmissionRepository implements SubmissionReader {
 			}
 		}
 		return [
-			'total' => $this->countMatch( $conditions ),
+			'total' => $this->countMatch( $conditions, $answers ),
 			'rows'  => array_map( fn( array $row ): StoredSubmission => $this->hydrate( $row, $allowed ), self::clean( $rows ) ),
 		];
 	}
@@ -362,20 +368,68 @@ final class SubmissionRepository implements SubmissionReader {
 	}
 
 	/**
+	 * The four statements of search() for a text search on MySQL 8: each
+	 * stored answer (never a field name) is compared without regard to case
+	 * or accents, as MariaDB's JSON_SEARCH does. The first LIKE only skips
+	 * rows that cannot match.
+	 *
+	 * @param DataQuery              $query      Validated query.
+	 * @param array<int, int|string> $conditions matchParams() values for these statements.
+	 * @param int[]                  $page       Rows per page and offset.
+	 * @return mixed get_results() output.
+	 */
+	private function searchAnswers( DataQuery $query, array $conditions, array $page ) {
+		$wpdb = $this->wpdb;
+		$asc  = 'asc' === $query->sortDir;
+		if ( DataQuery::SORT_TIME === $query->sortPath ) {
+			$params = array_merge( [ $this->table ], $conditions, $page );
+			if ( $asc ) {
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- the plugin's own table, no WordPress API; callers cache responses; the values come as one array, one per placeholder.
+				return $wpdb->get_results( $wpdb->prepare( 'SELECT s.id, s.kobo_id, s.uuid, s.submitted_at, s.validation_status, s.lat, s.lng, s.data_json FROM %i s WHERE s.form_id = %d AND (%d = 0 OR s.submitted_at >= %s) AND (%d = 0 OR s.submitted_at <= %s) AND (%d = 0 OR (CONVERT(s.data_json USING utf8mb4) COLLATE utf8mb4_unicode_520_ci LIKE CONVERT(%s USING utf8mb4) AND EXISTS (SELECT 1 FROM JSON_TABLE(s.data_json, \'$**.*\' COLUMNS (v LONGTEXT PATH \'$\' DEFAULT \'""\' ON ERROR)) j WHERE CONVERT(COALESCE(j.v, \'null\') USING utf8mb4) COLLATE utf8mb4_unicode_520_ci LIKE CONVERT(%s USING utf8mb4)))) AND (%d = 0 OR %d = (SELECT COUNT(*) FROM %i v WHERE v.submission_id = s.id AND ((v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s)))) ORDER BY s.submitted_at ASC, s.id ASC LIMIT %d OFFSET %d', $params ), ARRAY_A );
+			}
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- the plugin's own table, no WordPress API; callers cache responses; the values come as one array, one per placeholder.
+			return $wpdb->get_results( $wpdb->prepare( 'SELECT s.id, s.kobo_id, s.uuid, s.submitted_at, s.validation_status, s.lat, s.lng, s.data_json FROM %i s WHERE s.form_id = %d AND (%d = 0 OR s.submitted_at >= %s) AND (%d = 0 OR s.submitted_at <= %s) AND (%d = 0 OR (CONVERT(s.data_json USING utf8mb4) COLLATE utf8mb4_unicode_520_ci LIKE CONVERT(%s USING utf8mb4) AND EXISTS (SELECT 1 FROM JSON_TABLE(s.data_json, \'$**.*\' COLUMNS (v LONGTEXT PATH \'$\' DEFAULT \'""\' ON ERROR)) j WHERE CONVERT(COALESCE(j.v, \'null\') USING utf8mb4) COLLATE utf8mb4_unicode_520_ci LIKE CONVERT(%s USING utf8mb4)))) AND (%d = 0 OR %d = (SELECT COUNT(*) FROM %i v WHERE v.submission_id = s.id AND ((v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s)))) ORDER BY s.submitted_at DESC, s.id DESC LIMIT %d OFFSET %d', $params ), ARRAY_A );
+		}
+		$jsonPath = '$."' . str_replace( '"', '', $query->sortPath ) . '"';
+		$params   = array_merge( [ $this->table ], $conditions, [ $query->sortNumeric ? 1 : 0, $jsonPath, $jsonPath ], $page );
+		if ( $asc ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- the plugin's own table, no WordPress API; callers cache responses; the values come as one array, one per placeholder.
+			return $wpdb->get_results( $wpdb->prepare( 'SELECT s.id, s.kobo_id, s.uuid, s.submitted_at, s.validation_status, s.lat, s.lng, s.data_json FROM %i s WHERE s.form_id = %d AND (%d = 0 OR s.submitted_at >= %s) AND (%d = 0 OR s.submitted_at <= %s) AND (%d = 0 OR (CONVERT(s.data_json USING utf8mb4) COLLATE utf8mb4_unicode_520_ci LIKE CONVERT(%s USING utf8mb4) AND EXISTS (SELECT 1 FROM JSON_TABLE(s.data_json, \'$**.*\' COLUMNS (v LONGTEXT PATH \'$\' DEFAULT \'""\' ON ERROR)) j WHERE CONVERT(COALESCE(j.v, \'null\') USING utf8mb4) COLLATE utf8mb4_unicode_520_ci LIKE CONVERT(%s USING utf8mb4)))) AND (%d = 0 OR %d = (SELECT COUNT(*) FROM %i v WHERE v.submission_id = s.id AND ((v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s)))) ORDER BY CASE WHEN %d = 1 THEN CAST(JSON_UNQUOTE(JSON_EXTRACT(s.data_json, %s)) AS DECIMAL(20,6)) END ASC, JSON_UNQUOTE(JSON_EXTRACT(s.data_json, %s)) ASC, s.id ASC LIMIT %d OFFSET %d', $params ), ARRAY_A );
+		}
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- the plugin's own table, no WordPress API; callers cache responses; the values come as one array, one per placeholder.
+		return $wpdb->get_results( $wpdb->prepare( 'SELECT s.id, s.kobo_id, s.uuid, s.submitted_at, s.validation_status, s.lat, s.lng, s.data_json FROM %i s WHERE s.form_id = %d AND (%d = 0 OR s.submitted_at >= %s) AND (%d = 0 OR s.submitted_at <= %s) AND (%d = 0 OR (CONVERT(s.data_json USING utf8mb4) COLLATE utf8mb4_unicode_520_ci LIKE CONVERT(%s USING utf8mb4) AND EXISTS (SELECT 1 FROM JSON_TABLE(s.data_json, \'$**.*\' COLUMNS (v LONGTEXT PATH \'$\' DEFAULT \'""\' ON ERROR)) j WHERE CONVERT(COALESCE(j.v, \'null\') USING utf8mb4) COLLATE utf8mb4_unicode_520_ci LIKE CONVERT(%s USING utf8mb4)))) AND (%d = 0 OR %d = (SELECT COUNT(*) FROM %i v WHERE v.submission_id = s.id AND ((v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s)))) ORDER BY CASE WHEN %d = 1 THEN CAST(JSON_UNQUOTE(JSON_EXTRACT(s.data_json, %s)) AS DECIMAL(20,6)) END DESC, JSON_UNQUOTE(JSON_EXTRACT(s.data_json, %s)) DESC, s.id DESC LIMIT %d OFFSET %d', $params ), ARRAY_A );
+	}
+
+	/**
+	 * Whether the server is MySQL 8.0.4 or later, which has JSON_TABLE.
+	 * MariaDB's own JSON_SEARCH already ignores case and accents, and TiDB,
+	 * which also reports a MySQL 8 version, has no JSON_TABLE.
+	 */
+	private function hasJsonTable(): bool {
+		$server = (string) $this->wpdb->db_server_info();
+		if ( false !== stripos( $server, 'mariadb' ) || false !== stripos( $server, 'tidb' ) ) {
+			return false;
+		}
+		return 1 === preg_match( '/^\d+\.\d+\.\d+/', $server, $m ) && version_compare( $m[0], '8.0.4', '>=' );
+	}
+
+	/**
 	 * Values for the match conditions every search and count statement
 	 * shares, in their placeholder order: the form; the from and to dates
 	 * (each with a switch, and always a valid date); the text search (with its switch); and the
 	 * filters, as their count twice, the values table and FILTER_SLOTS
 	 * path and value pairs (an unused slot has an empty path, which no
-	 * stored value has).
+	 * stored value has). The MySQL 8 search statements take the term twice:
+	 * as it is written inside JSON, and as it is.
 	 *
 	 * @param int       $formId     Form id.
 	 * @param DataQuery $query      Validated query.
 	 * @param bool      $withSearch Whether to apply the text search.
+	 * @param bool      $answers    Whether the values are for the MySQL 8 search statements.
 	 * @return array<int, int|string>
 	 * @throws \LengthException With more than FILTER_SLOTS filters.
 	 */
-	private function matchParams( int $formId, DataQuery $query, bool $withSearch ): array {
+	private function matchParams( int $formId, DataQuery $query, bool $withSearch, bool $answers = false ): array {
 		if ( count( $query->filters ) > self::FILTER_SLOTS ) {
 			throw new \LengthException( esc_html( 'Too many filters.' ) );
 		}
@@ -386,14 +440,18 @@ final class SubmissionRepository implements SubmissionReader {
 			$query->from ?? self::FIRST_DATE,
 			null === $query->to ? 0 : 1,
 			$query->to ?? self::LAST_DATE,
-			// JSON_SEARCH looks at values only, never at keys (paths).
+			// The search looks at values only, never at keys (paths).
 			$search ? 1 : 0,
-			$search ? '%' . $this->wpdb->esc_like( (string) $query->search ) . '%' : '',
-			count( $query->filters ),
-			count( $query->filters ),
-			$this->values,
 		];
-		$slots  = 0;
+		if ( $answers ) {
+			$written  = wp_json_encode( (string) $query->search, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+			$params[] = '%' . $this->wpdb->esc_like( is_string( $written ) ? substr( $written, 1, -1 ) : '' ) . '%';
+		}
+		$params[] = $search ? '%' . $this->wpdb->esc_like( (string) $query->search ) . '%' : '';
+		$params[] = count( $query->filters );
+		$params[] = count( $query->filters );
+		$params[] = $this->values;
+		$slots    = 0;
 		foreach ( $query->filters as $path => $value ) {
 			$params[] = (string) $path;
 			$params[] = (string) $value;
@@ -410,9 +468,14 @@ final class SubmissionRepository implements SubmissionReader {
 	 * COUNT(*) of the match conditions.
 	 *
 	 * @param array<int, int|string> $conditions matchParams() values.
+	 * @param bool                   $answers    Whether they are for the MySQL 8 search statements.
 	 */
-	private function countMatch( array $conditions ): int {
+	private function countMatch( array $conditions, bool $answers = false ): int {
 		$wpdb = $this->wpdb;
+		if ( $answers ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- the plugin's own table, no WordPress API; callers cache responses; the values come as one array, one per placeholder.
+			return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i s WHERE s.form_id = %d AND (%d = 0 OR s.submitted_at >= %s) AND (%d = 0 OR s.submitted_at <= %s) AND (%d = 0 OR (CONVERT(s.data_json USING utf8mb4) COLLATE utf8mb4_unicode_520_ci LIKE CONVERT(%s USING utf8mb4) AND EXISTS (SELECT 1 FROM JSON_TABLE(s.data_json, \'$**.*\' COLUMNS (v LONGTEXT PATH \'$\' DEFAULT \'""\' ON ERROR)) j WHERE CONVERT(COALESCE(j.v, \'null\') USING utf8mb4) COLLATE utf8mb4_unicode_520_ci LIKE CONVERT(%s USING utf8mb4)))) AND (%d = 0 OR %d = (SELECT COUNT(*) FROM %i v WHERE v.submission_id = s.id AND ((v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s))))', array_merge( [ $this->table ], $conditions ) ) );
+		}
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- the plugin's own table, no WordPress API; callers cache responses; the values come as one array, one per placeholder.
 		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i s WHERE s.form_id = %d AND (%d = 0 OR s.submitted_at >= %s) AND (%d = 0 OR s.submitted_at <= %s) AND (%d = 0 OR JSON_SEARCH(s.data_json, \'one\', %s) IS NOT NULL) AND (%d = 0 OR %d = (SELECT COUNT(*) FROM %i v WHERE v.submission_id = s.id AND ((v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s) OR (v.path = %s AND v.value_text = %s))))', array_merge( [ $this->table ], $conditions ) ) );
 	}
