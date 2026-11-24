@@ -42,6 +42,14 @@ final class SubmissionRepository implements SubmissionReader {
 	public const ID_SLOTS = 100;
 
 	/**
+	 * Dates passed when none is asked for. The condition is switched off, but
+	 * MySQL 8 still refuses a statement that compares a date column with
+	 * something that is not a date, such as ''.
+	 */
+	private const FIRST_DATE = '1000-01-01 00:00:00';
+	private const LAST_DATE  = '9999-12-31 23:59:59';
+
+	/**
 	 * WordPress database handle.
 	 *
 	 * @var \wpdb
@@ -356,7 +364,7 @@ final class SubmissionRepository implements SubmissionReader {
 	/**
 	 * Values for the match conditions every search and count statement
 	 * shares, in their placeholder order: the form; the from and to dates
-	 * (each with a switch); the text search (with its switch); and the
+	 * (each with a switch, and always a valid date); the text search (with its switch); and the
 	 * filters, as their count twice, the values table and FILTER_SLOTS
 	 * path and value pairs (an unused slot has an empty path, which no
 	 * stored value has).
@@ -375,9 +383,9 @@ final class SubmissionRepository implements SubmissionReader {
 		$params = [
 			$formId,
 			null === $query->from ? 0 : 1,
-			(string) $query->from,
+			$query->from ?? self::FIRST_DATE,
 			null === $query->to ? 0 : 1,
-			(string) $query->to,
+			$query->to ?? self::LAST_DATE,
 			// JSON_SEARCH looks at values only, never at keys (paths).
 			$search ? 1 : 0,
 			$search ? '%' . $this->wpdb->esc_like( (string) $query->search ) . '%' : '',

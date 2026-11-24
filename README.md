@@ -1,6 +1,6 @@
 # Qonnect for KoboToolbox
 
-The source code of [Qonnect for KoboToolbox](https://qonnect.halalnumeriq.com.ng/), a WordPress plugin that shows KoboToolbox results on a WordPress site from only the questions the site owner chooses to share. Version 0.1.0. GPL-2.0-or-later (see `LICENSE`).
+The source code of [Qonnect for KoboToolbox](https://qonnect.halalnumeriq.com.ng/), a WordPress plugin that shows KoboToolbox results on a WordPress site from only the questions the site owner chooses to share. Version 0.1.1. GPL-2.0-or-later (see `LICENSE`).
 
 This repository holds exactly the files of the plugin as it is published, plus the tools to build and test it. `readme.txt` is the plugin's description, FAQ and changelog.
 

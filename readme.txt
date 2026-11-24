@@ -4,7 +4,7 @@ Tags: kobotoolbox, survey, forms, data table, map
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,6 +195,9 @@ The plugin's PHP code in `src` is not compiled.
 
 == Changelog ==
 
+= 0.1.1 =
+* Fixed: data tables, counts and the data API showed no results on MySQL 8.
+
 = 0.1.0 =
 * First release.
 * Connections to KoboToolbox servers with encrypted API tokens.
@@ -205,6 +208,9 @@ The plugin's PHP code in `src` is not compiled.
 * Privacy and Status pages, Delete stored data, an opt-in debug log, and suggested privacy policy text.
 
 == Upgrade Notice ==
+
+= 0.1.1 =
+Fixes data tables, counts and the data API showing no results on MySQL 8. Updating is recommended for every site.
 
 = 0.1.0 =
 First release.

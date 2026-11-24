@@ -398,6 +398,41 @@ final class DataControllerTest extends SyncTestCase {
 		self::assertSame( 'Synthetic Site 2', $body['rows'][0]['values']['site_name'] );
 	}
 
+	/**
+	 * Every date reaches the database as a date that exists.
+	 *
+	 * @dataProvider dates
+	 */
+	public function test_fr40_a_date_becomes_a_valid_datetime( string $value, string $time, ?string $expected ): void {
+		$date = new \ReflectionMethod( D::class, 'date' );
+		$date->setAccessible( true );
+		self::assertSame( $expected, $date->invoke( null, $value, $time ) );
+	}
+
+	/**
+	 * @return array<string, array{0: string, 1: string, 2: string|null}>
+	 */
+	public static function dates(): array {
+		$from = '00:00:00';
+		$to   = '23:59:59';
+		return [
+			'from'                    => [ '2026-02-03', $from, '2026-02-03 00:00:00' ],
+			'to'                      => [ '2026-02-03', $to, '2026-02-03 23:59:59' ],
+			'leap day'                => [ '2028-02-29', $to, '2028-02-29 23:59:59' ],
+			'from 31 February'        => [ '2026-02-31', $from, '2026-03-01 00:00:00' ],
+			'to 31 February'          => [ '2026-02-31', $to, '2026-02-28 23:59:59' ],
+			'to 31 November'          => [ '2026-11-31', $to, '2026-11-30 23:59:59' ],
+			'from day 0'              => [ '2026-03-00', $from, '2026-03-01 00:00:00' ],
+			'to day 0'                => [ '2026-03-00', $to, '2026-02-28 23:59:59' ],
+			'from month 0'            => [ '2026-00-10', $from, '2026-01-01 00:00:00' ],
+			'to month 0'              => [ '2026-00-10', $to, '2025-12-31 23:59:59' ],
+			'year 0'                  => [ '0000-00-00', $from, '1000-01-01 00:00:00' ],
+			'month 13'                => [ '2026-13-01', $from, null ],
+			'date and time'           => [ '2026-02-03T10:00:00Z', $from, '2026-02-03 10:00:00' ],
+			'time past the year 9999' => [ '9999-12-31T23:00:00-05:00', $to, '9999-12-31 23:59:59' ],
+		];
+	}
+
 	public function test_dates_filter_the_submission_time(): void {
 		$form = $this->grouped();
 		self::assertError( $this->get( 'data', $form, [ 'from' => '02/03/2026' ] ), D::E_DATE_INVALID, 400 );

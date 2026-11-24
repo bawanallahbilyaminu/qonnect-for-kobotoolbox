@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Qonnect for KoboToolbox
  * Description:       Show your KoboToolbox results on your WordPress site, safely: embed forms and display counts, tables and maps from only the fields you choose. Not affiliated with or endorsed by Kobo, Inc.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Author:            Halal NumeriQ

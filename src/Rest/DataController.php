@@ -556,23 +556,36 @@ final class DataController extends RestController {
 	}
 
 	/**
-	 * Y-m-d (with $time) or an ISO date-time to DATETIME (UTC), or null.
+	 * Y-m-d (with $time) or an ISO date-time to a valid DATETIME (UTC), or
+	 * null. MySQL 8 refuses a query with a date that does not exist, so a day
+	 * past the end of its month (2026-02-31) becomes the nearest limit: the
+	 * start of the next month for `from`, the end of that month for `to`.
 	 *
 	 * @param mixed  $value Request value.
-	 * @param string $time  Time for a date alone.
+	 * @param string $time  Time for a date alone: 00:00:00 for `from`.
 	 */
 	private static function date( $value, string $time ): ?string {
 		if ( ! is_string( $value ) ) {
 			return null;
 		}
-		if ( 1 === preg_match( '/^\d{4}-\d{2}-\d{2}$/', $value ) && false !== strtotime( $value . ' ' . $time . ' UTC' ) ) {
-			return $value . ' ' . $time;
-		}
-		if ( 1 === preg_match( '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})?$/', $value ) ) {
+		if ( 1 === preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', $value, $m ) ) {
+			$stamp = strtotime( $value . ' ' . $time . ' UTC' );
+			if ( false !== $stamp && ! checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) ) {
+				$next  = strtotime( sprintf( '%s-%02d-01 00:00:00 UTC', $m[1], max( 1, (int) $m[2] ) ) . ( (int) $m[2] > 0 && (int) $m[3] > 0 ? ' +1 month' : '' ) );
+				$stamp = false === $next || '00:00:00' === $time ? $next : $next - 1;
+			}
+		} elseif ( 1 === preg_match( '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})?$/', $value ) ) {
 			$stamp = strtotime( $value );
-			return false === $stamp ? null : gmdate( 'Y-m-d H:i:s', $stamp );
+		} else {
+			return null;
 		}
-		return null;
+		if ( false === $stamp ) {
+			return null;
+		}
+		// The years a DATETIME can hold.
+		$first = (int) strtotime( '1000-01-01 00:00:00 UTC' );
+		$last  = (int) strtotime( '9999-12-31 23:59:59 UTC' );
+		return gmdate( 'Y-m-d H:i:s', max( $first, min( $last, $stamp ) ) );
 	}
 
 	/**
