@@ -1,6 +1,6 @@
 === Qonnect for KoboToolbox ===
 Contributors: bgoddev
-Tags: kobotoolbox, survey, forms, data table, map
+Tags: kobotoolbox, embed form, survey, data table, map
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
@@ -8,7 +8,7 @@ Stable tag: 0.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Put KoboToolbox forms and results on your WordPress site: embed forms and show counts, tables and maps from only the fields you choose to share.
+Embed KoboToolbox forms in WordPress and show your Kobo data on your website as counts, tables and maps, from only the fields you choose to share.
 
 == Description ==
 
